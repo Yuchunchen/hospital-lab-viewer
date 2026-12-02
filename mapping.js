@@ -10,7 +10,7 @@
 //   3. cd hospital-lab-viewer && node sync-patterns.js
 //   4. Reload the extension at chrome://extensions
 //
-// Synced at: 2026-11-25T09:42:39.479Z
+// Synced at: 2026-12-02T00:38:02.600Z
 // ════════════════════════════════════════════════════════════════════════════
 'use strict';
 
@@ -209,7 +209,7 @@ const CATALOG = [
     refHistory: [
       { machine:'*', refLo:6.0, refHi:8.3, validFrom:'1900-01-01', source:'migration 起點 — universal ref 既有值' },
       { machine:'vhyl', refLo:6.6, refHi:8.7, validFrom:'1900-01-01', source:'time-dim rescan 2026-06-24 玉里舊 ref(末見 2025-04-21;migration base 1900)' },
-      { machine:'vhyl', refLo:6.4, refHi:8.3, validFrom:'2025-06-04', source:'time-dim rescan 2026-06-24 玉里新 ref(earliest 2025-06-04;原誤標 2026-03-31;30pt（full cohort）)' },
+      { machine:'vhyl', refLo:6.4, refHi:8.3, validFrom:'2025-05-23', source:'HIS OPDUSR.EXMLIMT 設定(PFKEY 90111100／RTTP,BEGINDATE 20250523;2026-12-02 中榮資料庫 vhyl-lab-reflimit-all-v01);原 time-dim rescan 2026-06-24 玉里新 ref(earliest 2025-06-04;原誤標 2026-03-31;30pt（full cohort）);起日由報告首見日 2025-06-04 改為 HIS 設定生效日' },
       { machine:'vhtt', refLo:6.0, refHi:8.3, validFrom:'1900-01-01', source:'auto-crawl cohort 2026-06-24 (19pt 穩定;PROTEIN x1 異版捨)' },
     ] },
 
@@ -224,7 +224,7 @@ const CATALOG = [
     refHistory: [
       { machine:'*', refLo:3.5, refHi:5.0, validFrom:'1900-01-01', source:'migration 起點 — universal ref 既有值' },
       { machine:'vhyl', refLo:3.97, refHi:4.94, validFrom:'1900-01-01', source:'time-dim rescan 2026-06-24 玉里舊 ref(末見 2025-04-21;migration base 1900)' },
-      { machine:'vhyl', refLo:3.5, refHi:5.2, validFrom:'2025-06-04', source:'time-dim rescan 2026-06-24 玉里新 ref(earliest 2025-06-04;原誤標 2026-03-31;30pt（full cohort）)' },
+      { machine:'vhyl', refLo:3.5, refHi:5.2, validFrom:'2025-05-23', source:'HIS OPDUSR.EXMLIMT 設定(PFKEY 90111100／RTALB,BEGINDATE 20250523;2026-12-02 中榮資料庫 vhyl-lab-reflimit-all-v01);原 time-dim rescan 2026-06-24 玉里新 ref(earliest 2025-06-04;原誤標 2026-03-31;30pt（full cohort）);起日由報告首見日 2025-06-04 改為 HIS 設定生效日' },
       { machine:'vhtt', refLo:3.5, refHi:5.0, validFrom:'1900-01-01', source:'auto-crawl cohort 2026-06-24 (19pt 穩定單版 2020→2026)' },
     ] },
 
@@ -242,8 +242,8 @@ const CATALOG = [
       { machine:'*', refLo:null, refHi:34, validFrom:'1900-01-01', source:'migration 起點 — universal ref 既有值' },
       { machine:'vhtt', refLo:13, refHi:39, validFrom:'1900-01-01', source:'time-dim rescan 2026-06-24 cohort(19pt)確認穩定單版 2020→2026 未改;原 2026-05-28 觸發日修為 migration base — see docs/cross-reference-vhtt-2026-05-28.md' },
       { machine:'vhyl', refLo:0, refHi:40, refLoM:0, refHiM:40, refLoF:0, refHiF:32, validFrom:'1900-01-01', source:'time-dim rescan 2026-06-24 玉里 GOT v1(末見 2025-04-21)' },
-      { machine:'vhyl', refLo:11, refHi:34, validFrom:'2025-06-04', source:'time-dim rescan 2026-06-24 玉里 GOT v2(2025-06-24→2025-12-26)' },
-      { machine:'vhyl', refLo:5, refHi:34, validFrom:'2026-02-02', source:'time-dim rescan 2026-06-24 玉里 GOT v3(2026-02-02→;30pt full cohort;原誤標 2026-03-31)' },
+      { machine:'vhyl', refLo:11, refHi:34, validFrom:'2025-05-23', source:'HIS OPDUSR.EXMLIMT 設定(PFKEY 90111200／RTGOT,BEGINDATE 20250523;2026-12-02 中榮資料庫 vhyl-lab-reflimit-all-v01);原 time-dim rescan 2026-06-24 玉里 GOT v2(2025-06-24→2025-12-26);起日由報告首見日 2025-06-04 改為 HIS 設定生效日' },
+      { machine:'vhyl', refLo:5, refHi:34, validFrom:'2026-01-19', source:'HIS OPDUSR.EXMLIMT 設定(PFKEY 90111200／RTGOT,BEGINDATE 20260119;2026-12-02 中榮資料庫 vhyl-lab-reflimit-all-v01);原 time-dim rescan 2026-06-24 玉里 GOT v3(2026-02-02→;30pt full cohort;原誤標 2026-03-31);起日由報告首見日 2026-02-02 改為 HIS 設定生效日' },
     ] },
 
   { id:'GPT',
@@ -258,7 +258,7 @@ const CATALOG = [
       { machine:'*', refLo:null, refHi:45, validFrom:'1900-01-01', source:'migration 起點 — universal ref 既有值' },
       { machine:'vhtt', refLo:7, refHi:52, refLoM:7, refHiM:52, refLoF:7, refHiF:52, validFrom:'1900-01-01', source:'time-dim rescan 2026-06-24 cohort(19pt)確認穩定單版;原 2026-05-28 觸發日修為 migration base (vhtt 印 universal 7-52,inline 性別 mirror 是為了 suppress outer hiM:45/hiF:34 fallback)' },
       { machine:'vhyl', refLo:0, refHi:41, refLoM:0, refHiM:41, refLoF:0, refHiF:33, validFrom:'1900-01-01', source:'time-dim rescan 2026-06-24 玉里舊 ref(末見 2025-04-21;migration base 1900)' },
-      { machine:'vhyl', refLo:null, refHi:45, refHiM:45, refHiF:34, validFrom:'2025-06-04', source:'time-dim rescan 2026-06-24 玉里新 ref(earliest 2025-06-04;原誤標 2026-03-31;30pt（full cohort）)' },
+      { machine:'vhyl', refLo:null, refHi:45, refHiM:45, refHiF:34, validFrom:'2025-05-23', source:'HIS OPDUSR.EXMLIMT 設定(PFKEY 90111200／RTGPT,BEGINDATE 20250523;2026-12-02 中榮資料庫 vhyl-lab-reflimit-all-v01;HIS 原文 M:<45,F:<34);原 time-dim rescan 2026-06-24 玉里新 ref(earliest 2025-06-04;原誤標 2026-03-31;30pt（full cohort）);起日由報告首見日 2025-06-04 改為 HIS 設定生效日' },
     ] },
 
   { id:'RGT',
@@ -274,7 +274,7 @@ const CATALOG = [
       { machine:'*', refLo:null, refHi:55, validFrom:'1900-01-01', source:'migration 起點 — universal ref 既有值' },
       { machine:'vhtt', refLo:9, refHi:64, validFrom:'1900-01-01', source:'time-dim rescan 2026-06-24 cohort 僅 1 筆觀測(2025-12-16),證據薄;validFrom 用 migration base 取代觸發日 2026-06-18 — chartno [病歷號] r-GT(TT) 9-64 IU/L(無性別分項)' },
       { machine:'vhyl', refLo:5, refHi:61, refLoM:8, refHiM:61, refLoF:5, refHiF:36, validFrom:'1900-01-01', source:'time-dim rescan 2026-06-24 玉里舊 r-GT(M8-61,F5-36;末見 2025-04-10;30pt)' },
-      { machine:'vhyl', refLo:null, refHi:55, refHiM:55, refHiF:38, validFrom:'2025-06-04', source:'time-dim rescan 2026-06-24 玉里新 r-GT(M<55,F<38;earliest 2025-06-16;30pt full cohort)' },
+      { machine:'vhyl', refLo:null, refHi:55, refHiM:55, refHiF:38, validFrom:'2025-05-23', source:'HIS OPDUSR.EXMLIMT 設定(PFKEY 90111612／RTRGT,BEGINDATE 20250523;2026-12-02 中榮資料庫 vhyl-lab-reflimit-all-v01;HIS 原文 M:<55,F:<38);原 time-dim rescan 2026-06-24 玉里新 r-GT(M<55,F<38;earliest 2025-06-16;30pt full cohort);起日由報告首見日 2025-06-04 改為 HIS 設定生效日' },
     ] },
 
   { id:'ALP',
@@ -299,7 +299,7 @@ const CATALOG = [
     refHistory: [
       { machine:'*', refLo:null, refHi:1.0, validFrom:'1900-01-01', source:'migration 起點 — universal ref 既有值' },
       { machine:'vhyl', refLo:0, refHi:1.2, validFrom:'1900-01-01', source:'time-dim rescan 2026-06-24 玉里舊 ref(末見 2025-04-21;migration base 1900)' },
-      { machine:'vhyl', refLo:0.2, refHi:1.2, validFrom:'2025-06-04', source:'time-dim rescan 2026-06-24 玉里新 ref(earliest 2025-06-04;原誤標 2026-03-31;30pt（full cohort）)' },
+      { machine:'vhyl', refLo:0.2, refHi:1.2, validFrom:'2025-05-23', source:'HIS OPDUSR.EXMLIMT 設定(PFKEY 90111200／RTBILT,BEGINDATE 20250523;2026-12-02 中榮資料庫 vhyl-lab-reflimit-all-v01);原 time-dim rescan 2026-06-24 玉里新 ref(earliest 2025-06-04;原誤標 2026-03-31;30pt（full cohort）);起日由報告首見日 2025-06-04 改為 HIS 設定生效日' },
       { machine:'vhtt', refLo:0.3, refHi:1.0, validFrom:'1900-01-01', source:'gap-fill single-report [病歷號] @2026-06-12 (0.3-1.0 mg/dL,obs 1;= universal)' },
     ] },
 
@@ -312,7 +312,7 @@ const CATALOG = [
     refHistory: [
       { machine:'*', refLo:null, refHi:0.18, validFrom:'1900-01-01', source:'migration 起點 — universal ref 既有值' },
       { machine:'vhyl', refLo:0, refHi:0.3, validFrom:'1900-01-01', source:'time-dim rescan 2026-06-24 玉里舊 ref(末見 2025-04-21;migration base 1900)' },
-      { machine:'vhyl', refLo:0, refHi:0.5, validFrom:'2025-06-04', source:'time-dim rescan 2026-06-24 玉里新 ref(earliest 2025-06-04;原誤標 2026-03-31;30pt（full cohort）)' },
+      { machine:'vhyl', refLo:0, refHi:0.5, validFrom:'2025-05-23', source:'HIS OPDUSR.EXMLIMT 設定(PFKEY 90111200／RTBILD,BEGINDATE 20250523;2026-12-02 中榮資料庫 vhyl-lab-reflimit-all-v01);原 time-dim rescan 2026-06-24 玉里新 ref(earliest 2025-06-04;原誤標 2026-03-31;30pt（full cohort）);起日由報告首見日 2025-06-04 改為 HIS 設定生效日' },
       { machine:'vhtt', refLo:0.03, refHi:0.18, validFrom:'1900-01-01', source:'gap-fill single-report [病歷號] @2026-06-12 (0.03-0.18 mg/dL,obs 1;= universal)' },
     ] },
 
@@ -342,7 +342,7 @@ const CATALOG = [
     refHistory: [
       { machine:'*', refLo:40, refHi:null, validFrom:'1900-01-01', source:'migration 起點 — universal ref 既有值' },
       { machine:'vhyl', refLo:35, refHi:100, refLoM:35, refHiM:100, refLoF:55, refHiF:100, validFrom:'1900-01-01', source:'time-dim rescan 2026-06-24 玉里舊 ref(末見 2025-04-21;migration base 1900)' },
-      { machine:'vhyl', refLo:40, refHi:null, refLoM:40, refLoF:50, validFrom:'2025-06-04', source:'time-dim rescan 2026-06-24 玉里新 ref(earliest 2025-06-04;原誤標 2026-03-31;30pt（full cohort）)' },
+      { machine:'vhyl', refLo:40, refHi:null, refLoM:40, refLoF:50, validFrom:'2025-05-23', source:'HIS OPDUSR.EXMLIMT 設定(PFKEY 90111617／RTHDLC,BEGINDATE 20250523;2026-12-02 中榮資料庫 vhyl-lab-reflimit-all-v01;HIS 原文 M:>40,F:>50);原 time-dim rescan 2026-06-24 玉里新 ref(earliest 2025-06-04;原誤標 2026-03-31;30pt（full cohort）);起日由報告首見日 2025-06-04 改為 HIS 設定生效日' },
       { machine:'vhtt', refLo:40, refHi:null, validFrom:'1900-01-01', source:'auto-crawl cohort 2026-06-24 (19pt 單邊 >40 穩定)' },
     ] },
 
@@ -395,7 +395,7 @@ const CATALOG = [
       { machine:'*', refLo:74, refHi:100, validFrom:'1900-01-01', source:'migration 起點 — universal ref 既有值' },
       { machine:'vhtt', refLo:74, refHi:106, validFrom:'1900-01-01', source:'time-dim rescan 2026-06-24 cohort(19pt)確認穩定單版 2020→2026 未改(AC:前綴/單位格式變體已收斂);原 2026-05-28 觸發日修為 migration base — see docs/cross-reference-vhtt-2026-05-28.md' },
       { machine:'vhyl', refLo:74, refHi:106, validFrom:'1900-01-01', source:'time-dim rescan 2026-06-24 玉里舊 ref(末見 2025-04-21;migration base 1900)' },
-      { machine:'vhyl', refLo:74, refHi:100, validFrom:'2025-06-04', source:'time-dim rescan 2026-06-24 玉里新 ref(earliest 2025-06-04;原誤標 2026-03-31;30pt（full cohort）)' },
+      { machine:'vhyl', refLo:74, refHi:100, validFrom:'2025-05-23', source:'HIS OPDUSR.EXMLIMT 設定(PFKEY 90121701、90131199／RTGLU,BEGINDATE 20250523;2026-12-02 中榮資料庫 vhyl-lab-reflimit-all-v01);原 time-dim rescan 2026-06-24 玉里新 ref(earliest 2025-06-04;原誤標 2026-03-31;30pt（full cohort）);起日由報告首見日 2025-06-04 改為 HIS 設定生效日' },
     ] },
 
   { id:'HbA1c',
@@ -428,8 +428,8 @@ const CATALOG = [
       { machine:'*', refLo:null, refHi:25.7, validFrom:'1900-01-01', source:'migration 起點 — universal ref 既有值' },
       { machine:'vhtt', refLo:7, refHi:25, refLoM:7, refHiM:25, refLoF:7, refHiF:25, validFrom:'1900-01-01', source:'time-dim rescan 2026-06-24 cohort(19pt)確認穩定單版;原 2026-05-28 觸發日修為 migration base (vhtt 印 universal 7-25,inline 性別 mirror 是為了 suppress outer hiM:20.6/hiF:18.7 fallback)' },
       { machine:'vhyl', refLo:6, refHi:23, refLoM:6, refHiM:23, refLoF:6, refHiF:23, validFrom:'1900-01-01', source:'time-dim rescan 2026-06-24 玉里舊 BUN(6-23,無年齡/性別;inline mirror suppress 外層 hiM:20.6/hiF:18.7;末見 2025-04-21)' },
-      { machine:'vhyl', refLo:7, refHi:20.6, refLoM:8.9, refHiM:20.6, refLoF:7, refHiF:18.7, ageMax:49, validFrom:'2025-06-04', source:'time-dim rescan 2026-06-24 玉里新 BUN <50y(earliest 2025-06-04;原誤標 2026-03-31)' },
-      { machine:'vhyl', refLo:8.4, refHi:25.7, refLoM:8.4, refHiM:25.7, refLoF:9.8, refHiF:20.1, ageMin:50, validFrom:'2025-06-04', source:'time-dim rescan 2026-06-24 玉里新 BUN >=50y(earliest 2025-06-04;原誤標 2026-03-31)' },
+      { machine:'vhyl', refLo:7, refHi:20.6, refLoM:8.9, refHiM:20.6, refLoF:7, refHiF:18.7, ageMax:49, validFrom:'2025-05-23', source:'HIS OPDUSR.EXMLIMT 設定(PFKEY 90111100、90111101／RTBUN,BEGINDATE 20250523;2026-12-02 中榮資料庫 vhyl-lab-reflimit-all-v01;HIS 數值欄不分年齡,分齡依原文);原 time-dim rescan 2026-06-24 玉里新 BUN <50y(earliest 2025-06-04;原誤標 2026-03-31);起日由報告首見日 2025-06-04 改為 HIS 設定生效日' },
+      { machine:'vhyl', refLo:8.4, refHi:25.7, refLoM:8.4, refHiM:25.7, refLoF:9.8, refHiF:20.1, ageMin:50, validFrom:'2025-05-23', source:'HIS OPDUSR.EXMLIMT 設定(PFKEY 90111100、90111101／RTBUN,BEGINDATE 20250523;2026-12-02 中榮資料庫 vhyl-lab-reflimit-all-v01;HIS 數值欄不分年齡,分齡依原文);原 time-dim rescan 2026-06-24 玉里新 BUN >=50y(earliest 2025-06-04;原誤標 2026-03-31);起日由報告首見日 2025-06-04 改為 HIS 設定生效日' },
     ] },
 
   // BUN_pre / BUN_post — dialysis-specific. Only the reporter uses these.
@@ -474,7 +474,7 @@ const CATALOG = [
       { machine:'*', refLo:null, refHi:1.2, validFrom:'1900-01-01', source:'migration 起點 — universal ref 既有值' },
       { machine:'vhtt', refLo:0.6, refHi:1.3, refLoM:0.7, refHiM:1.3, refLoF:0.6, refHiF:1.2, validFrom:'1900-01-01', source:'time-dim rescan 2026-06-24 cohort(19pt)確認穩定單版 2020→2026 未改(血清;尿Cr排除);原 2026-05-28 觸發日修為 migration base — see docs/cross-reference-vhtt-2026-05-28.md' },
       { machine:'vhyl', refLo:0.5, refHi:1.2, refLoM:0.7, refHiM:1.2, refLoF:0.5, refHiF:0.9, validFrom:'1900-01-01', source:'time-dim rescan 2026-06-24 玉里舊 ref(末見 2025-04-21;migration base 1900)' },
-      { machine:'vhyl', refLo:0.5, refHi:1.2, refLoM:0.6, refHiM:1.2, refLoF:0.5, refHiF:1, validFrom:'2025-06-04', source:'time-dim rescan 2026-06-24 玉里新 ref(earliest 2025-06-04;原誤標 2026-03-31;30pt（full cohort）)' },
+      { machine:'vhyl', refLo:0.5, refHi:1.2, refLoM:0.6, refHiM:1.2, refLoF:0.5, refHiF:1, validFrom:'2025-05-23', source:'HIS OPDUSR.EXMLIMT 設定(PFKEY 90111100／RTCREAT,BEGINDATE 20250523;2026-12-02 中榮資料庫 vhyl-lab-reflimit-all-v01);原 time-dim rescan 2026-06-24 玉里新 ref(earliest 2025-06-04;原誤標 2026-03-31;30pt（full cohort）);起日由報告首見日 2025-06-04 改為 HIS 設定生效日' },
     ] },
 
   { id:'UA',
@@ -489,7 +489,7 @@ const CATALOG = [
       { machine:'*', refLo:null, refHi:7.7, validFrom:'1900-01-01', source:'migration 起點 — universal ref 既有值' },
       { machine:'vhtt', refLo:2.3, refHi:7.6, refLoM:4.4, refHiM:7.6, refLoF:2.3, refHiF:6.6, validFrom:'2026-05-28', source:'YC SOP C 觸發 2026-05-28 cross-reference 12 chart batch — see docs/cross-reference-vhtt-2026-05-28.md' },
       { machine:'vhyl', refLo:2.4, refHi:7, refLoM:3.4, refHiM:7, refLoF:2.4, refHiF:5.7, validFrom:'1900-01-01', source:'time-dim rescan 2026-06-24 玉里舊 ref(末見 2025-04-21;migration base 1900)' },
-      { machine:'vhyl', refLo:2.5, refHi:7.7, refLoM:3.3, refHiM:7.7, refLoF:2.5, refHiF:6.2, validFrom:'2025-06-04', source:'time-dim rescan 2026-06-24 玉里新 ref(earliest 2025-06-04;原誤標 2026-03-31;30pt（full cohort）)' },
+      { machine:'vhyl', refLo:2.5, refHi:7.7, refLoM:3.3, refHiM:7.7, refLoF:2.5, refHiF:6.2, validFrom:'2025-05-23', source:'HIS OPDUSR.EXMLIMT 設定(PFKEY 90111200、90111208／RTUA,BEGINDATE 20250523;2026-12-02 中榮資料庫 vhyl-lab-reflimit-all-v01);原 time-dim rescan 2026-06-24 玉里新 ref(earliest 2025-06-04;原誤標 2026-03-31;30pt（full cohort）);起日由報告首見日 2025-06-04 改為 HIS 設定生效日' },
     ] },
 
   { id:'eGFR',
@@ -611,7 +611,7 @@ const CATALOG = [
     refHistory: [
       { machine:'*', refLo:8.6, refHi:10.3, validFrom:'1900-01-01', source:'migration 起點 — universal ref 既有值' },
       { machine:'vhyl', refLo:8.6, refHi:10, validFrom:'1900-01-01', source:'time-dim rescan 2026-06-24 玉里舊 ref(末見 2025-04-21;migration base 1900)' },
-      { machine:'vhyl', refLo:8.4, refHi:10.2, validFrom:'2025-06-04', source:'time-dim rescan 2026-06-24 玉里新 ref(earliest 2025-06-04;原誤標 2026-03-31;30pt（full cohort）)' },
+      { machine:'vhyl', refLo:8.4, refHi:10.2, validFrom:'2025-05-23', source:'HIS OPDUSR.EXMLIMT 設定(PFKEY 90111100／RTCA,BEGINDATE 20250523;2026-12-02 中榮資料庫 vhyl-lab-reflimit-all-v01);原 time-dim rescan 2026-06-24 玉里新 ref(earliest 2025-06-04;原誤標 2026-03-31;30pt（full cohort）);起日由報告首見日 2025-06-04 改為 HIS 設定生效日' },
       { machine:'vhtt', refLo:8.6, refHi:10.3, validFrom:'1900-01-01', source:'auto-crawl cohort 2026-06-24 (19pt 穩定單版 2020→2026)' },
     ] },
 
@@ -662,7 +662,7 @@ const CATALOG = [
       { machine:'*', refLo:50, refHi:175, validFrom:'1900-01-01', source:'migration 起點 — universal ref 既有值' },
       { machine:'vhtt', refLo:50, refHi:175, refLoM:50, refHiM:175, refLoF:50, refHiF:175, validFrom:'1900-01-01', source:'time-dim rescan 2026-06-24 cohort 僅 2 筆觀測(2025-09-20),證據薄;validFrom 用 migration base 取代觸發日 2026-05-28 + 委外:新南海 (vhtt 印 universal 50-175,inline 性別 mirror 是為了 suppress outer loM:65/hiF:170 fallback)' },
       { machine:'vhyl', refLo:33, refHi:193, refLoM:33, refHiM:193, refLoF:33, refHiF:193, validFrom:'1900-01-01', source:'time-dim rescan 2026-06-24 玉里舊 Fe(33-193 無性別,inline mirror suppress 外層;末見 2025-04-26)' },
-      { machine:'vhyl', refLo:50, refHi:175, refLoM:65, refHiM:175, refLoF:50, refHiF:170, validFrom:'2025-06-04', source:'time-dim rescan 2026-06-24 玉里新 Fe(M65-175,F50-170;earliest 2025-07-17;30pt iron-panel 增強 parser)' },
+      { machine:'vhyl', refLo:50, refHi:175, refLoM:65, refHiM:175, refLoF:50, refHiF:170, validFrom:'2025-05-23', source:'HIS OPDUSR.EXMLIMT 設定(PFKEY 90111400／RTFE,BEGINDATE 20250523;2026-12-02 中榮資料庫 vhyl-lab-reflimit-all-v01);原 time-dim rescan 2026-06-24 玉里新 Fe(M65-175,F50-170;earliest 2025-07-17;30pt iron-panel 增強 parser);起日由報告首見日 2025-06-04 改為 HIS 設定生效日' },
     ] },
 
   { id:'TIBC',
@@ -676,7 +676,7 @@ const CATALOG = [
     refHistory: [
       { machine:'*', refLo:120, refHi:480, validFrom:'1900-01-01', source:'migration 起點 — universal ref 既有值' },
       { machine:'vhyl', refLo:250, refHi:400, refLoM:250, refHiM:400, refLoF:250, refHiF:400, validFrom:'1900-01-01', source:'time-dim rescan 2026-06-24 玉里舊 TIBC(250-400 無性別,inline mirror;末見 2025-04-26)' },
-      { machine:'vhyl', refLo:119, refHi:485, refLoM:135, refHiM:485, refLoF:119, refHiF:410, validFrom:'2025-06-04', source:'time-dim rescan 2026-06-24 玉里新 TIBC(M135-485,F119-410;earliest 2025-07-17;30pt;原誤標 2026-06-01)' },
+      { machine:'vhyl', refLo:119, refHi:485, refLoM:135, refHiM:485, refLoF:119, refHiF:410, validFrom:'2025-05-23', source:'HIS OPDUSR.EXMLIMT 設定(PFKEY 90111400／RTTIBC,BEGINDATE 20250523;2026-12-02 中榮資料庫 vhyl-lab-reflimit-all-v01;HIS 數值欄 M135-415,F120-480 與原文 M:135-485,F:119-410 不一致,上下限依原文未改,待問檢驗科);原 time-dim rescan 2026-06-24 玉里新 TIBC(M135-485,F119-410;earliest 2025-07-17;30pt;原誤標 2026-06-01);起日由報告首見日 2025-06-04 改為 HIS 設定生效日' },
       { machine:'vhtt', refLo:120, refHi:480, refLoM:134, refHiM:415, refLoF:120, refHiF:480, validFrom:'1900-01-01', source:'auto-crawl cohort 2026-06-24 (19pt 男134-415 女120-480;同 universal)' },
     ] },
 
@@ -790,7 +790,7 @@ const CATALOG = [
       { machine:'*', refLo:null, refHi:20, validFrom:'1900-01-01', source:'migration 起點 — universal ref 既有值' },
       { machine:'vhtt', refLo:0, refHi:9.0, validFrom:'2026-05-28', source:'YC SOP C 觸發 2026-05-28 cross-reference 12 chart batch — see docs/cross-reference-vhtt-2026-05-28.md' },
       { machine:'vhyl', refLo:null, refHi:8.8, validFrom:'1900-01-01', source:'time-dim rescan 2026-06-24 玉里舊 AFP(<8.8;末見 2025-04-10)' },
-      { machine:'vhyl', refLo:0.89, refHi:8.78, validFrom:'2025-06-04', source:'time-dim rescan 2026-06-24 玉里新 AFP(0.89-8.78;earliest 2025-06-17;30pt;原誤標 2026-06-10)' },
+      { machine:'vhyl', refLo:0.89, refHi:8.78, validFrom:'2025-05-23', source:'HIS OPDUSR.EXMLIMT 設定(PFKEY 91141314／RTRADI01,BEGINDATE 20250523;2026-12-02 中榮資料庫 vhyl-lab-reflimit-all-v01);原 time-dim rescan 2026-06-24 玉里新 AFP(0.89-8.78;earliest 2025-06-17;30pt;原誤標 2026-06-10);起日由報告首見日 2025-06-04 改為 HIS 設定生效日' },
     ] },
 
   // vhyl sample (2026-05-25): "正式報告 CEA(YL): 7.37" — chartno [病歷號]
@@ -1381,7 +1381,7 @@ var TEST_MAP = VIEWER_CATALOG;
 if (typeof window !== "undefined") {
   window.TEST_MAP        = TEST_MAP;
   window.VIEWER_CATALOG  = VIEWER_CATALOG;
-  window.HOSPITAL_LAB_PATTERNS_BUNDLED_AT = "2026-11-25T09:42:39.479Z";
+  window.HOSPITAL_LAB_PATTERNS_BUNDLED_AT = "2026-12-02T00:38:02.600Z";
 }
 'use strict';
 
