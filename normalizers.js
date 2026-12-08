@@ -10,7 +10,7 @@
 //   3. cd hospital-lab-viewer && node sync-patterns.js
 //   4. Reload the extension at chrome://extensions
 //
-// Synced at: 2026-12-02T00:38:02.572Z
+// Synced at: 2026-12-08T23:44:51.645Z
 // ════════════════════════════════════════════════════════════════════════════
 'use strict';
 
