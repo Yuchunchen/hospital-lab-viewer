@@ -1,5 +1,16 @@
 # WORKLOG
 
+## 2026-12-09 — sync patterns：新增 CRP（C 反應蛋白），住民關注清單個人報告頁 CRP 列可取值
+
+- 作者：claude（Claude Code，vhyl；與 YC 共同）
+- 範圍：sync-script（重跑 sync-patterns.js）
+- 變更：新增
+- 檔案：mapping.js、normalizers.js、patterns-computed.js（auto-generated；後兩檔只有 synced_at 時間戳）
+- 原因：resident.html 的固定列 CRP 原本顯示「尚未支援」。patterns 同日新增 `CRP`（catalog＋viewer manifest 只取值的項目，不給 page/col，門診 A4 報告版面不變）：label `CRP:`／`CRP(YL):`，排除 `hs-CRP:` 與腦脊髓液乳酸單（HIS 設定該單也印 `CRP:`），單位 mg/dL；玉里參考值 0–0.5（HIS `OPDUSR.EXMLIMT`），台東未查證、不設參考值（只顯示數值、不標高低）。
+- 測試：合成資料端到端（假 ernode 127.0.0.1、虛構病歷號、本機 file:// 清單首頁，Chrome 158 無頭），resident 頁 CRP 列：玉里 `CRP: 0.82` 標紅、`CRP(YL): <0.10` 不標色、`Lactic Acid(CSF)(YL)` 單的 `CRP: 2.5` 被排除（該欄顯示「無結果」）、`hs-CRP: 3.2` 不取值也不成為一欄、沒有 CRP 的病人顯示「無結果」；本機院區設台東時 0.82 不標色。分三種 patterns 來源各跑一次：擋 GitHub（用內建 mapping.js）與預先寫入快取的 patterns 新版 `dist/patterns.json`（模擬推送後的遠端版）結果相同；直接抓 GitHub main 現況仍是「尚未支援」。其他列（含分組列，3 頁共 42 列）三種來源完全相同。**未在院內真機與真 ernode 驗證；真實報告的 CRP label 未核對。**
+- 影響：pattern-loader 會先用 GitHub main 的 `dist/patterns.json`（24 小時快取）蓋掉內建版，所以 **patterns 推送到 main 之前，連得上 GitHub 的電腦 CRP 列仍顯示「尚未支援」**；推送後，已有快取的電腦最多 24 小時後才更新。連不上 GitHub 的電腦 reload extension 後用內建版即有 CRP。
+- 相依：hospital-lab-patterns 本機 commit（新增 CRP）須推送到 main 才會全面生效。
+
 ## 2026-12-09 — 1.5.0：住民關注清單點姓名開個人檢驗報告（resident.html）；manifest 固定外掛 ID
 
 - 作者：claude（Claude Code，vhyl；與 YC 共同）
