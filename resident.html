@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="zh-Hant-TW">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>個人檢驗報告｜玉里後院區</title>
+  <!-- 住民關注清單（網路資料夾上的 HTML）點姓名開啟本頁：resident.html#c=<病歷號>&... 見 resident.js -->
+  <style>
+    :root { --ink:#172f38; --sub:#4c6168; --muted:#62747a; --line:#dce4e4; --teal:#09675f; --tint:#ebf5f2; --bg:#f4f7f6; --nav:#123b40; --hi:#b3261e; --lo:#1f5fa8; color-scheme: light; }
+    * { box-sizing: border-box; }
+    body { margin: 0; font-family: "Inter", "PingFang TC", "Microsoft JhengHei", "Noto Sans TC", sans-serif; background: var(--bg); color: var(--ink); font-size: 15px; line-height: 1.5; }
+    button { font: inherit; cursor: pointer; }
+    .wrap { max-width: 1180px; margin-inline: auto; padding-inline: clamp(16px, 3vw, 44px); }
+    .sitebar { background: var(--nav); color: #f6fffd; }
+    .barin { min-height: 56px; display: flex; align-items: center; justify-content: space-between; gap: 12px; }
+    .brand { font-weight: 700; letter-spacing: .045em; }
+    .warn { font-size: 12px; color: #e2f0ed; background: #254c50; border: 1px solid #49696b; padding: 3px 10px; border-radius: 20px; white-space: nowrap; }
+    main { padding-bottom: 42px; }
+    .crumb { margin: 18px 0 0; font-size: 13px; color: var(--muted); }
+    .mast { display: flex; align-items: flex-end; justify-content: space-between; gap: 16px; padding: 10px 0 16px; flex-wrap: wrap; }
+    .scope { font-size: 14px; font-weight: 700; color: var(--sub); }
+    h1 { margin: 2px 0 6px; font-size: clamp(26px, 2.4vw, 34px); color: var(--nav); letter-spacing: .03em; }
+    .ident { display: flex; flex-wrap: wrap; gap: 0; align-items: baseline; font-size: 14px; color: var(--sub); }
+    .ident > span { padding: 0 12px; border-left: 1px solid #c9d6d3; }
+    .ident > span:first-child { padding-left: 0; border-left: 0; }
+    .ident b { color: var(--ink); }
+    .ident .pname { font-size: 18px; font-weight: 700; color: var(--ink); }
+    .latest { font-size: 12px; color: var(--muted); text-align: right; font-variant-numeric: tabular-nums; }
+    .status { margin: 0 0 14px; padding: 10px 14px; border-radius: 10px; background: #fff; border: 1px solid var(--line); font-size: 14px; }
+    .status:empty { display: none; }
+    .status.error { background: #fdf0ee; border-color: #efc2bb; color: #7a1d14; }
+    .alert { margin: 0 0 14px; padding: 12px 14px; border-radius: 10px; background: #fff6e0; border: 1px solid #e8cf8d; color: #5c4210; font-size: 14px; }
+    .alert button { margin-left: 10px; border: 1px solid #b99441; background: #fff; border-radius: 6px; padding: 2px 10px; }
+    .cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 12px; margin-bottom: 14px; }
+    .card { background: #fff; border: 1px solid #d4dfdc; border-radius: 12px; padding: 14px 16px; }
+    .card.renal { background: #fbf1e4; border-color: #ecd1aa; }
+    .card h3 { margin: 0 0 4px; font-size: 14px; color: #1e4646; }
+    .card.renal h3, .card.renal .val { color: #7a3f0a; }
+    .card .val { font-size: 17px; font-weight: 700; }
+    .card small { display: block; font-size: 12px; color: var(--muted); }
+    .panel { background: #fff; border: 1px solid #d4dfdc; border-radius: 12px; overflow: hidden; margin-bottom: 14px; }
+    .panel-head { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 14px 18px; flex-wrap: wrap; }
+    .panel-head h2 { margin: 0; font-size: 20px; color: #1e4646; }
+    .panel-head .hint { font-size: 12px; color: var(--muted); }
+    .panel-head button { border: 1px solid #b9cfca; background: #fff; border-radius: 7px; padding: 3px 12px; font-size: 13px; color: #245f58; }
+    .scroll { overflow-x: auto; }
+    table.trend { width: 100%; min-width: 640px; border-collapse: collapse; font-variant-numeric: tabular-nums; font-size: 14px; }
+    table.trend th, table.trend td { padding: 8px 18px; border-bottom: 1px solid #e3ebe8; text-align: right; white-space: nowrap; }
+    table.trend th:first-child, table.trend td:first-child { text-align: left; }
+    table.trend thead th { background: #e6eeec; font-size: 12px; color: #355352; font-weight: 700; }
+    table.trend thead th small { display: block; font-weight: 500; }
+    table.trend tr.grp td { background: #f2f7f5; color: var(--teal); font-weight: 700; font-size: 13px; padding-block: 5px; }
+    table.trend td .unit { margin-left: 6px; font-size: 11px; color: var(--muted); }
+    table.trend td.hi { color: var(--hi); font-weight: 700; }
+    table.trend td.lo { color: var(--lo); font-weight: 700; }
+    table.trend td.none { color: var(--muted); font-size: 12px; }
+    .foot { margin: 0; padding: 10px 18px; font-size: 12px; color: var(--muted); border-top: 1px solid #e3ebe8; }
+    .foot:empty { display: none; }
+    dl.notes { margin: 0; }
+    dl.notes > div { display: grid; grid-template-columns: 120px 1fr; gap: 12px; padding: 12px 18px; border-top: 1px solid #e3ebe8; }
+    dl.notes dt { font-weight: 700; color: #1e4646; font-size: 14px; }
+    dl.notes dd { margin: 0; white-space: pre-wrap; overflow-wrap: anywhere; }
+    dl.notes dd small { color: var(--muted); margin-right: 8px; }
+    dl.notes mark { background: #e3f0ec; color: #035a50; font-weight: 700; border-radius: 3px; padding: 0 3px; }
+    @media (max-width: 620px) { dl.notes > div { grid-template-columns: 1fr; gap: 2px; } .latest { text-align: left; } }
+    @media print { .panel-head button, .alert button { display: none; } body { background: #fff; } }
+  </style>
+</head>
+<body>
+  <header class="sitebar"><div class="wrap barin"><div class="brand">玉里後院區</div><span class="warn">內含病人資料，請勿轉傳</span></div></header>
+  <main class="wrap">
+    <p class="crumb">由住民關注清單開啟；清單仍在原來的分頁。</p>
+    <div class="mast">
+      <div>
+        <div class="scope" id="scope"></div>
+        <h1>個人檢驗報告</h1>
+        <div class="ident" id="ident"></div>
+      </div>
+      <div class="latest" id="latest"></div>
+    </div>
+    <div id="status" class="status" role="status" aria-live="polite"></div>
+    <div id="mismatch" class="alert" hidden></div>
+    <section id="cards" class="cards" aria-label="關注原因"></section>
+    <section class="panel" id="trend-panel" hidden>
+      <div class="panel-head">
+        <h2>檢驗趨勢</h2>
+        <span class="hint">依採檢時間，新到舊</span>
+        <button type="button" id="refresh">重新抓取</button>
+      </div>
+      <div class="scroll"><table class="trend" id="trend"></table></div>
+      <p class="foot" id="trend-foot"></p>
+    </section>
+    <section class="panel" id="notes-panel" hidden>
+      <div class="panel-head"><h2>護理紀錄與關注原因</h2></div>
+      <dl class="notes" id="notes"></dl>
+    </section>
+  </main>
+  <script src="mapping.js"></script>
+  <script src="patterns-computed.js"></script>
+  <script src="pattern-loader.js"></script>
+  <script src="report.js"></script>
+  <script src="lab-core.js"></script>
+  <script src="resident.js"></script>
+</body>
+</html>

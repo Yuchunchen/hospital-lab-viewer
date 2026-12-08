@@ -1,5 +1,16 @@
 # WORKLOG
 
+## 2026-12-09 — 1.5.0：住民關注清單點姓名開個人檢驗報告（resident.html）；manifest 固定外掛 ID
+
+- 作者：claude（Claude Code，vhyl；與 YC 共同）
+- 範圍：manifest、新頁面 resident
+- 變更：新增、修改
+- 檔案：resident.html、resident.js（新增）；manifest.json（version 1.5.0、`key`、第二組 `web_accessible_resources`）；README.md、AGENTS.md
+- 原因：玉里後院區「住民關注清單」首頁（院內網路資料夾上的 HTML）要能點姓名開個人檢驗報告（玉里需求單 v04 第 4 項）。YC 2026-12-09 決定連結直接帶病歷號、不加密。已實測 file:// 頁（本機與 UNC 路徑）可用一般連結開啟外掛的 web_accessible 頁，需要固定 ID，因此 manifest 加公鑰；私鑰存在開發機 repo 外，不進 repo。resident 頁只對 `file:///*` 開放，一般網站開不了。
+- 測試：假 ernode（127.0.0.1，3 位合成病人，虛構病歷號，非真實資料）＋合成清單首頁，以 `file://127.0.0.1/C$/…` 模擬網路資料夾，Chrome 158 與 Edge 158（有頭與無頭）點連結開新分頁：外掛 ID 為 `jkdelklhhongdfpbpihaaakgiloijpgk`；未設 OPSID 顯示提示；設定後取值與 `parseOrdersPage` 一致（Cr／eGFR／BUN／Na／K／WBC／Hb／PLT／GOT／GPT），WBC、PLT 單位換算正確，尿液 Creatinine 被 orderNameFilter 排除，vhyl 參考值紅藍標色正確；遮罩姓名不符時先警示；連結無病歷號時顯示錯誤；同一病人第二次開用快取。**未在院內真機與真 ernode 驗證；未實測由 1.4.0「重新載入」升級（ID 變更）的行為。**
+- 影響：既有 popup／報告／Dashboard／健檢功能未改。外掛 ID 改變一次，各台要重填選項。
+- 相依：CRP 目前不在 TEST_MAP，resident 頁 CRP 列顯示「尚未支援」；需先在 hospital-lab-patterns 新增 CRP 規則並 sync，CRP 列才會有值（缺測顯示「無結果」）。
+
 ## 2026-12-02 — sync patterns：玉里 refHistory 起日依 HIS 設定校正（17 筆 → 2025-05-23；GOT 第三版 → 2026-01-19）
 
 - 作者：claude（Claude Code，vhyl；依 `TASK_BRIEF_vhyl_refhistory_his_validfrom`）
