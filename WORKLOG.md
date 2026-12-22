@@ -1,5 +1,17 @@
 # WORKLOG
 
+## 2026-12-23 — sync patterns：新增 CRP（C 反應蛋白），門診報告版面不變
+
+- 作者：claude（Claude Code，vhyl；與 YC 共同）
+- 範圍：sync-script（重跑 sync-patterns.js）
+- 變更：新增
+- 檔案：mapping.js、normalizers.js、patterns-computed.js（auto-generated；後兩檔只有 synced_at 時間戳）
+- 原因：patterns 2026-12-09 新增 `CRP`，main 的內建規則尚未帶入。
+- 內容：重跑 `node sync-patterns.js`，結果與 `feat/resident-report` 分支 2026-12-09 的同步檔只差時間戳，故沿用分支那份，日後合併時這三檔不衝突。
+- 測試：與前一版 mapping.js 逐項比對，catalog 93 → 94、只多 CRP，其餘 93 項不變；合成字串 `CRP: 0.82`、`CRP(YL): <0.10`、`LIPA: 30CRP: 2.4` 取值正確，`hs-CRP:`、`hsCRP:` 不取值，`Lactic Acid(CSF)(YL)` 單被排除；CRP 沒有 page/col，A4／A5 版面不變。**未以真實 ernode 報告驗證。**
+- 影響：main 目前沒有畫面顯示 CRP，1.5.0 的住民個人報告頁才會用到。台東參考值未查證，只顯示數值、不標高低。
+- 相依：patterns 2026-12-09 release。reporter 已停用（YC 2026-12-23），本次不同步。
+
 ## 2026-12-02 — sync patterns：玉里 refHistory 起日依 HIS 設定校正（17 筆 → 2025-05-23；GOT 第三版 → 2026-01-19）
 
 - 作者：claude（Claude Code，vhyl；依 `TASK_BRIEF_vhyl_refhistory_his_validfrom`）

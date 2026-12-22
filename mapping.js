@@ -10,7 +10,7 @@
 //   3. cd hospital-lab-viewer && node sync-patterns.js
 //   4. Reload the extension at chrome://extensions
 //
-// Synced at: 2026-12-02T00:38:02.600Z
+// Synced at: 2026-12-08T23:44:51.656Z
 // ════════════════════════════════════════════════════════════════════════════
 'use strict';
 
@@ -195,6 +195,27 @@ const CATALOG = [
     pattern: /(?:BASO|Basophil):\s*([<>]?\s*[\d.]+)/,
     displayName:'嗜鹼性球 (Basophil %)', shortLabel:'Baso%',
     unit:'%', category:'血液' },
+
+  // ═══════════════════════════════════════════════════════════════════════
+  // INFLAMMATION
+  // ═══════════════════════════════════════════════════════════════════════
+
+  // vhyl 2026-12-09（住民關注清單 v04 個人報告頁 resident.html 固定列 CRP）。
+  // 院內碼 90578610 CRP,LIPASE(YL)（2020-09 起主力；之前 90578611 CRP(YL)），
+  // 結果細項碼 RTCRP，單位 mg/dL。label 依 HIS OPDUSR.EXMLIMT.DISPLAYITEMNAME
+  // （RT 顯示名稱；同表 FREE PSA(YL) 的顯示名稱即 catalog 玉里 label
+  // "FREE PSA/PSA RATIO"）：90578610 為 "CRP"；90578611 顯示名稱空白，比照
+  // AFP(YL)／CEA(YL) 推定印醫令名 "CRP(YL)"，故加 (TT|YL) 可選後綴。
+  // 未以真實 ernode 頁面驗證。台東 label 與參考值未查證。
+  { id:'CRP',
+    pattern: /(?:^|[^A-Za-z\-])CRP\s*(?:\((?:TT|YL)\))?:\s*([<>]?\s*[\d.]+)/,
+    orderNameFilter: /^(?!.*(?:lactic|csf)).*/i,
+    displayName:'C 反應蛋白 (CRP)', shortLabel:'CRP',
+    unit:'mg/dL', category:'發炎指標',
+    notes:'前綴 (?:^|[^A-Za-z\\-]) 擋 "hsCRP:"／"hs-CRP:"，允許 vhtt run-on（數字後直接接 label）。orderNameFilter 排除腦脊髓液乳酸：HIS 設定把 RTCRP 也掛在 90578613 Lactic Acid(CSF)(YL)（顯示名稱同為 "CRP"、單位 mmol/L），該單會印 "CRP:"。值可能帶 <、>（如低於偵測下限），capture 保留符號。不設 outer refLo/refHi/lo/hi 與 \'*\' refHistory：台東參考值未查證，不以玉里值代替，台東只顯示數值、不標高低。',
+    refHistory: [
+      { machine:'vhyl', refLo:0, refHi:0.5, validFrom:'1900-01-01', source:'HIS OPDUSR.EXMLIMT 設定(PFKEY 90578610／RTCRP,BEGINDATE 20190601,ENDDATE 99991231,HIS 原文 (0-0.5mg/dl);90578611 自 BEGINDATE 20200721 同為 0–0.5,原文 (<=0.5 mg/dL);2026-12-09 中榮資料庫 vhyl-crp-reflimit-v01 查 RTCRP 全部版本,沒有更早的設定);單一版本,沿 migration base 1900' },
+    ] },
 
   // ═══════════════════════════════════════════════════════════════════════
   // PROTEINS
@@ -1278,6 +1299,12 @@ const VIEWER_MANIFEST = [
   { id:'AntiHCV' },
   { id:'AntiHCVTiter' },
 
+  // ── Extract-only │ 發炎指標 ────────────────────────────────────────────
+  // CRP（2026-12-09）：住民關注清單個人報告頁 resident.html 以 TEST_MAP id
+  // 'CRP' 取值（固定列，缺測顯示「無結果」）。不給 page/col，門診 A4 printout
+  // 版面不變；section 只是標記。
+  { id:'CRP', section:'發炎指標' },
+
   // ═══════════════════════════════════════════════════════════════════════
   // PAGE 2 — text-block entries (DEXA / endoscopy / sono)
   // ═══════════════════════════════════════════════════════════════════════
@@ -1381,7 +1408,7 @@ var TEST_MAP = VIEWER_CATALOG;
 if (typeof window !== "undefined") {
   window.TEST_MAP        = TEST_MAP;
   window.VIEWER_CATALOG  = VIEWER_CATALOG;
-  window.HOSPITAL_LAB_PATTERNS_BUNDLED_AT = "2026-12-02T00:38:02.600Z";
+  window.HOSPITAL_LAB_PATTERNS_BUNDLED_AT = "2026-12-08T23:44:51.656Z";
 }
 'use strict';
 
