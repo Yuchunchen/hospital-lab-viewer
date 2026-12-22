@@ -1,64 +1,59 @@
 'use strict';
 
-const DEFAULTS = {
-  baseUrl:     'http://ernode.vghb12.vhtt.gov.tw:8000',
-  opsid:       '',
-  reportTitle: '臺北榮民總醫院玉里分院門診報告',
-};
+// 院區標準值（SITES）、loadConfig、loadMachineSource、setMachineSource、
+// customSetting 都在 lab-core.js。
 
 function $(id) { return document.getElementById(id); }
 
+let selectedSite = null;   // 'vhtt' | 'vhyl' | null（還沒選）
+
+function showStatus(text, color) {
+  $('status').textContent = text;
+  $('status').style.color = color;
+}
+
+function markSite(m) {
+  selectedSite = m;
+  document.querySelectorAll('[data-site]').forEach(b =>
+    b.setAttribute('aria-pressed', String(b.dataset.site === m)));
+}
+
+// 選院區 → 直接帶入該院區的 API 網址與表頭（按「儲存」才生效）
+document.querySelectorAll('[data-site]').forEach(b => b.addEventListener('click', () => {
+  markSite(b.dataset.site);
+  $('base-url').value     = SITES[selectedSite].baseUrl;
+  $('report-title').value = SITES[selectedSite].reportTitle;
+  showStatus('已套用，請按「儲存」', '#b9770e');
+}));
+
 // Load saved settings into the form
-function loadSettings() {
-  chrome.storage.sync.get(['baseUrl', 'opsid', 'reportTitle'], (result) => {
-    $('base-url').value     = result.baseUrl     || DEFAULTS.baseUrl;
-    $('opsid').value        = result.opsid        || DEFAULTS.opsid;
-    $('report-title').value = result.reportTitle  || DEFAULTS.reportTitle;
-  });
-  // currentMachine lives in chrome.storage.local (per-install, not synced).
-  chrome.storage.local.get(['currentMachine'], (r) => {
-    $('machine').value = (r && (r.currentMachine === 'vhtt' || r.currentMachine === 'vhyl'))
-      ? r.currentMachine : '';
-  });
+async function loadSettings() {
+  await loadConfig();
+  await loadMachineSource();
+  markSite(getMachineSource());
+  $('opsid').value        = CONFIG.OPSID;
+  $('base-url').value     = CONFIG.BASE_URL;
+  $('report-title').value = CONFIG.REPORT_TITLE;
+  // 有自訂值才展開，讓使用者看得到目前不是標準值
+  $('advanced').open = !!(customSetting('baseUrl', CONFIG.BASE_URL) || customSetting('reportTitle', CONFIG.REPORT_TITLE));
 }
 
 // Save settings
-$('save-btn')?.addEventListener('click', () => {
-  const baseUrl     = $('base-url').value.trim().replace(/\/+$/, '');  // strip trailing slash
-  const opsid       = $('opsid').value.trim().toUpperCase();
-  const reportTitle = $('report-title').value.trim() || DEFAULTS.reportTitle;
+$('save-btn').addEventListener('click', () => {
+  const opsid = $('opsid').value.trim().toUpperCase();
+  if (!selectedSite) { showStatus('請選院區', '#c0392b'); return; }
+  if (!opsid)        { showStatus('請輸入操作人員代號', '#c0392b'); return; }
 
-  if (!baseUrl) {
-    $('status').textContent = '請輸入 API 網址';
-    $('status').style.color = '#c0392b';
-    return;
-  }
-  if (!opsid) {
-    $('status').textContent = '請輸入操作人員代號';
-    $('status').style.color = '#c0392b';
-    return;
-  }
+  // 標準值存成空字串，之後一律跟著院區走；只有自訂值才存。
+  const baseUrl     = customSetting('baseUrl', $('base-url').value.trim().replace(/\/+$/, ''));
+  const reportTitle = customSetting('reportTitle', $('report-title').value);
 
-  const machine = $('machine').value === 'vhtt' || $('machine').value === 'vhyl'
-    ? $('machine').value : null;
-
-  chrome.storage.sync.set({ baseUrl, opsid, reportTitle }, () => {
-    // currentMachine is stored separately in chrome.storage.local.
-    chrome.storage.local.set({ currentMachine: machine }, () => {
-      $('status').textContent = '已儲存 ✓';
-      $('status').style.color = '#1e8449';
-      setTimeout(() => { $('status').textContent = ''; }, 2000);
-    });
+  chrome.storage.sync.set({ baseUrl, opsid, reportTitle }, async () => {
+    await setMachineSource(selectedSite);
+    await loadSettings();
+    showStatus('已儲存 ✓', '#1e8449');
+    setTimeout(() => showStatus('', ''), 2000);
   });
-});
-
-// Reset to defaults
-$('reset-btn')?.addEventListener('click', () => {
-  $('base-url').value     = DEFAULTS.baseUrl;
-  $('opsid').value        = DEFAULTS.opsid;
-  $('report-title').value = DEFAULTS.reportTitle;
-  $('status').textContent = '已還原預設值（尚未儲存）';
-  $('status').style.color = '#e67e22';
 });
 
 document.addEventListener('DOMContentLoaded', loadSettings);

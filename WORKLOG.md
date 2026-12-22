@@ -1,5 +1,19 @@
 # WORKLOG
 
+## 2026-12-23 — 選院區就套用 API 網址與報告表頭；快取依院區分開
+
+- 作者：claude（Claude Code，vhyl；與 YC 共同）
+- 範圍：options、popup、lab-core、docs
+- 變更：修改
+- 檔案：lab-core.js、options.html、options.js、popup.js、scripts/install.ps1、README.md、AGENTS.md
+- 原因：YC 提出選玉里或臺東就應直接套用 API 與表頭。原本三項分開填，預設值還是「臺東 API＋玉里表頭」。
+- 內容：
+  1. 選項頁改成兩個院區按鈕＋OPSID；API 網址與表頭收進「進階」，仍可自訂。首次開 popup 選院區也會一起套用。
+  2. 舊設定若是任一院區的標準值，改為跟著本機院區走；自訂值保留。院區改為必選，移除「未設定」與「還原預設」。
+  3. 快取鍵加上 API 網址（報告、子頁面、健檢翻譯）。原本只用病歷號／ordapno，切換院區後 6 小時內可能顯示另一院同號病人的資料。
+- 測試：以假的 chrome API 與兩院假資料在瀏覽器測試：選玉里、改臺東、自訂表頭、切回玉里都正確；6 種舊設定組合都解析正確；同一病歷號在兩院各自抓取、快取不互用。未連真實 ernode。
+- 影響：隨 1.5.0 發布；更新後舊快取不再使用，第一次查詢會重新抓。已開著的 Dashboard／健檢視窗要重新開啟才會換院區。
+
 ## 2026-12-23 — 判讀規則由 hospital-lab-patterns 併入本 repo；1.5.0 改抓新網址
 
 - 作者：claude（Claude Code，vhyl；與 YC 共同）

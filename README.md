@@ -116,7 +116,7 @@ Windows「開始」→ 輸入 `powershell` → 開「Windows PowerShell」→ �
     Write-Host ''
     if (-not $opened) { Write-Host '找不到 Chrome：請自行開 Chrome，網址列輸入 chrome://extensions。' -ForegroundColor Yellow }
     Write-Host "已下載 $marker v$ver 到 $dest $clip" -ForegroundColor Green
-    Write-Host '首次安裝：在 chrome://extensions 右上開「開發人員模式」→ 按「載入未封裝項目」→ 貼上路徑（Ctrl+V）→「選擇資料夾」；再按工具列拼圖圖示把小幫手釘選，並到「選項」填 API 網址與 OPSID。'
+    Write-Host '首次安裝：在 chrome://extensions 右上開「開發人員模式」→ 按「載入未封裝項目」→ 貼上路徑（Ctrl+V）→「選擇資料夾」；再按工具列拼圖圖示把小幫手釘選，並到「選項」選院區、填 OPSID。'
     Write-Host '更新：在擴充功能頁找到小幫手，按「重新載入」（圓形箭頭）；設定會保留。'
   } finally {
     Remove-Item -LiteralPath $tmp -Recurse -Force -ErrorAction SilentlyContinue
@@ -146,17 +146,16 @@ Windows「開始」→ 輸入 `powershell` → 開「Windows PowerShell」→ �
 5. 擴充功能頁出現「玉鳳台院內報告小幫手」卡片、開關為開，表示安裝完成。若卡片顯示紅色錯誤，多半是選錯層，回到步驟 3 重選。
 6. **釘選**：按 Chrome 網址列右側的**拼圖圖示**（擴充功能），找到小幫手，按右邊的**圖釘**（變藍色）。
 
-注意：資料夾**不要搬移、改名**。1.4.0 以前外掛 ID 由路徑決定，搬動後 Chrome 會當成新外掛，設定會不見。1.5.0 起 `manifest.json` 帶固定公鑰（`key`），外掛 ID 固定為 `jkdelklhhongdfpbpihaaakgiloijpgk`（住民清單的連結靠它）；**由 1.4.0 以前更新到 1.5.0 時 ID 會改一次，請重新到「選項」填 API 網址、OPSID 與本機院區**，快取也會重抓。
+注意：資料夾**不要搬移、改名**。1.4.0 以前外掛 ID 由路徑決定，搬動後 Chrome 會當成新外掛，設定會不見。1.5.0 起 `manifest.json` 帶固定公鑰（`key`），外掛 ID 固定為 `jkdelklhhongdfpbpihaaakgiloijpgk`（住民清單的連結靠它）；**由 1.4.0 以前更新到 1.5.0 時 ID 會改一次，請重新到「選項」選院區、填 OPSID**，快取也會重抓。
 
 ### 首次設定
 在小幫手圖示按右鍵 →「選項」：
 
 | 欄位 | 填什麼 |
 |---|---|
-| API 伺服器網址 | 臺東：`http://ernode.vghb12.vhtt.gov.tw:8000`（預設）；玉里：`http://ernode.vghb12.vhyl.gov.tw:8000` |
+| 本機院區 | 按「玉里分院」或「臺東分院」，API 網址、報告表頭與判讀參考值會一起套用，**一定要選對**。首次開 popup 也會問一次。 |
 | 操作人員代號（OPSID） | 自己的操作人員代號（必填） |
-| 報告表頭 | 列印單頁首，例：臺北榮民總醫院玉里分院門診報告 |
-| 本機院區 | 臺東分院（vhtt）或玉里分院（vhyl）。決定用哪一院的參考值判讀，**一定要選對**。首次開 popup 也會問一次。 |
+| 進階 | API 網址與報告表頭，一般不用改。自訂後再按一次院區按鈕即還原標準值。 |
 
 按「儲存」。之後點小幫手圖示 → 輸入病歷號 →「報告查詢」即可。
 

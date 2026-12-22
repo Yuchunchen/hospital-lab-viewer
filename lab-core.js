@@ -24,19 +24,35 @@ var CONFIG = {
   LAB_MONTHS_BACK: 12,
 };
 
-var CONFIG_DEFAULTS = {
-  baseUrl:     'http://ernode.vghb12.vhtt.gov.tw:8000',
-  opsid:       '',
-  reportTitle: '臺北榮民總醫院玉里分院門診報告',
+// ─── 院區設定 ────────────────────────────────────────────────────────────────
+// 選院區（currentMachine）就決定 API 網址、報告表頭與參考值，三者不會對不上。
+// currentMachine 存 storage.local（每台電腦各自設定）；baseUrl／reportTitle 存
+// storage.sync，只在使用者另外自訂時才有值。
+var SITES = {
+  vhtt: { label: '臺東分院 (vhtt)', baseUrl: 'http://ernode.vghb12.vhtt.gov.tw:8000', reportTitle: '臺北榮民總醫院臺東分院門診報告' },
+  vhyl: { label: '玉里分院 (vhyl)', baseUrl: 'http://ernode.vghb12.vhyl.gov.tw:8000', reportTitle: '臺北榮民總醫院玉里分院門診報告' },
 };
+
+// 使用者自訂值；空白或等於任一院區的標準值 → ''（一律跟著院區走，舊版存下的
+// 標準值、或 storage.sync 從另一院電腦同步來的標準值也不會蓋過本機院區）。
+function customSetting(field, value) {
+  const v = String(value || '').trim();
+  return v && !Object.values(SITES).some(s => s[field] === v) ? v : '';
+}
 
 function loadConfig() {
   return new Promise((resolve) => {
-    chrome.storage.sync.get(['baseUrl', 'opsid', 'reportTitle'], (result) => {
-      CONFIG.BASE_URL     = result.baseUrl     || CONFIG_DEFAULTS.baseUrl;
-      CONFIG.OPSID        = result.opsid        || CONFIG_DEFAULTS.opsid;
-      CONFIG.REPORT_TITLE = result.reportTitle  || CONFIG_DEFAULTS.reportTitle;
-      resolve();
+    chrome.storage.local.get(['currentMachine'], (local) => {
+      chrome.storage.sync.get(['baseUrl', 'opsid', 'reportTitle'], (result) => {
+        // 還沒選院區：沿用舊設定的 API 網址推定，再沒有才用臺東。
+        const site = SITES[local && local.currentMachine]
+          || Object.values(SITES).find(s => s.baseUrl === result.baseUrl)
+          || SITES.vhtt;
+        CONFIG.BASE_URL     = customSetting('baseUrl', result.baseUrl) || site.baseUrl;
+        CONFIG.OPSID        = result.opsid || '';
+        CONFIG.REPORT_TITLE = customSetting('reportTitle', result.reportTitle) || site.reportTitle;
+        resolve();
+      });
     });
   });
 }
@@ -69,7 +85,8 @@ function setMachineSource(m) {
   return new Promise((resolve) => {
     if (m !== 'vhtt' && m !== 'vhyl') { resolve(false); return; }
     CURRENT_MACHINE = m;
-    try { chrome.storage.local.set({ currentMachine: m }, () => resolve(true)); }
+    // 存好後重讀 CONFIG，API 網址與表頭立即換成該院區的。
+    try { chrome.storage.local.set({ currentMachine: m }, () => loadConfig().then(() => resolve(true))); }
     catch (_) { resolve(true); }
   });
 }
@@ -394,6 +411,9 @@ var REGISTRY_STORE = 'registry';
 var CXR_TX_STORE = 'cxrTranslations';
 var _db = null;
 
+// 兩院的病歷號與 ordapno 各自編號、可能相同，快取鍵要帶 API 網址才不會混到另一院。
+function siteKey(id) { return `${CONFIG.BASE_URL}|${id}`; }
+
 function openDB() {
   if (_db) return Promise.resolve(_db);
   return new Promise((res, rej) => {
@@ -437,7 +457,7 @@ async function enrichCacheGet(ordapno) {
   if (!ordapno) return null;
   const db = await openDB();
   return new Promise((res, rej) => {
-    const r = db.transaction(ENRICH_STORE, 'readonly').objectStore(ENRICH_STORE).get(ordapno);
+    const r = db.transaction(ENRICH_STORE, 'readonly').objectStore(ENRICH_STORE).get(siteKey(ordapno));
     r.onsuccess = () => res(r.result ? r.result.text : null);
     r.onerror   = () => rej(r.error);
   });
@@ -448,7 +468,7 @@ async function enrichCachePut(ordapno, text) {
   const db = await openDB();
   return new Promise((res, rej) => {
     const r = db.transaction(ENRICH_STORE, 'readwrite').objectStore(ENRICH_STORE)
-                .put({ ordapno: String(ordapno), text, ts: Date.now() });
+                .put({ ordapno: siteKey(ordapno), text, ts: Date.now() });
     r.onsuccess = () => res();
     r.onerror   = () => rej(r.error);
   });
@@ -508,7 +528,7 @@ async function cxrTxGet(ordapno) {
   if (!ordapno) return null;
   const db = await openDB();
   return new Promise((res, rej) => {
-    const r = db.transaction(CXR_TX_STORE, 'readonly').objectStore(CXR_TX_STORE).get(String(ordapno));
+    const r = db.transaction(CXR_TX_STORE, 'readonly').objectStore(CXR_TX_STORE).get(siteKey(ordapno));
     r.onsuccess = () => res(r.result || null);
     r.onerror   = () => rej(r.error);
   });
@@ -519,7 +539,7 @@ async function cxrTxPut(record) {
   const db = await openDB();
   return new Promise((res, rej) => {
     const r = db.transaction(CXR_TX_STORE, 'readwrite').objectStore(CXR_TX_STORE)
-                .put({ ...record, ordapno: String(record.ordapno), ts: Date.now() });
+                .put({ ...record, ordapno: siteKey(record.ordapno), ts: Date.now() });
     r.onsuccess = () => res();
     r.onerror   = () => rej(r.error);
   });
@@ -636,7 +656,7 @@ async function enrichMissingValues(labOrders, chartno, manifest, opts) {
 // ─── Load (cache-first + incremental) ────────────────────────────────────────
 async function loadData(rawInput, forceRefresh, onProgress) {
   const chartno  = formatChartNo(rawInput);
-  const cacheKey = `v4:${chartno}`;
+  const cacheKey = `v5:${siteKey(chartno)}`;
 
   if (!forceRefresh) {
     const cached = await cacheGet(cacheKey);

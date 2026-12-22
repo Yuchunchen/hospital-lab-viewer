@@ -47,7 +47,7 @@ Pattern learning workflow: see `docs/learning-workflow.md`.
 
 ### Key design decisions
 
-- **API base URL**: `http://ernode.vghb12.vhtt.gov.tw:8000`
+- **院區設定**: `SITES`（`lab-core.js`）是兩院 API 網址、報告表頭的唯一來源；選院區（`chrome.storage.local.currentMachine`）就一起決定 API、表頭與參考值。`chrome.storage.sync` 的 `baseUrl`／`reportTitle` 只存自訂值，等於任一院區標準值的一律忽略。
 - **Page 1**: 4-column grid layout. Col 1: 血糖, 血脂肪, 肝功能. Col 2: 腎功能 (含 UACR/UPCR), 腎臟病分期. Col 3: 血液, 營養／電解質. Col 4: 癌症指數, 甲狀腺, 肝炎.
 - **Page 2**: 4-column grid — column 1 holds all text-report blocks (bone density, endoscopy, ultrasound), column 2 holds the reminder box ("其他三個月內檢查"), columns 3–4 are empty placeholders.
 - **Reminder box**: White background, dashed orange border. Title: "其他三個月內檢查". Lists lab orders from the past 3 months not captured by TEST_MAP patterns.
@@ -56,7 +56,7 @@ Pattern learning workflow: see `docs/learning-workflow.md`.
 - **Report font**: Verdana/Arial for non-Chinese characters, Microsoft JhengHei/PingFang TC for Chinese.
 - **Computed values**: eGFR is calculated from Creatinine via CKD-EPI 2021 formula (not reported by the hospital API directly). Free/Total PSA ratio is calculated when PSA > 4, with thresholds: >25% normal, 10-25% caution, <10% warning (marked with *).
 - **Regex patterns**: Lab values use patterns matching the actual labels from the ernode API. Patterns support multiple hospital label variants (e.g. `Glucose(AC-serum):` / `GLU:`, `Creatinine(serum):` / `CREAT:`, `r-GT:` / `RGT:`). CREAT/eGFR patterns match both `Creatinine(serum):` and `CREAT:` but NOT `Creatinine(24hrs Urine):`. WBC pattern uses a negative lookahead to reject urine-routine range values like `WBC: 0-5` (only matches single numeric values from blood CBC). WBC/Platelet have `normalize` functions to handle unit differences (e.g. WBC 6700 → 6.7 ×10³/µL). Hemoglobin matches both `Hb:` and `HGB:`. Glucose matches `Glucose(AC-serum):`, `GLU:`, `GLU-AC:`, `Sugar:`, `飯前血糖:` etc.
-- **Cache**: IndexedDB with 6-hour TTL. Lab + imaging both store all orders (no date cutoff — `MAX_HISTORY = 3` in report.js caps display per test). Past TTL → incremental fetch (only pages with new/changed orders); ↻ button forces full refetch.
+- **Cache**: IndexedDB with 6-hour TTL. 快取鍵都經 `siteKey()` 帶上 API 網址，因為兩院的病歷號與 ordapno 可能相同；新增快取時也要用它。 Lab + imaging both store all orders (no date cutoff — `MAX_HISTORY = 3` in report.js caps display per test). Past TTL → incremental fetch (only pages with new/changed orders); ↻ button forces full refetch.
 - **Kidney disease staging**: In the 腎臟病分期 section (page 1, col 2), six computed entries display 3 time points like regular test blocks:
   - GFR stage (正常/CKD2–CKD5) — one per eGFR date
   - UACR stage (正常/A2/A3) — one per UACR date

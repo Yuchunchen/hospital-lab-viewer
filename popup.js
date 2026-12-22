@@ -379,7 +379,6 @@ function openCxrWindow() {
 // Shown once when chrome.storage.local has no currentMachine. Two-step (pick →
 // confirm) so a vhyl user doesn't mis-pick vhtt (brief §11.5). Writes via
 // setMachineSource(); after that the popup is silent. Changeable later in options.
-const MACHINE_LABELS = { vhtt: '臺東分院 (vhtt)', vhyl: '玉里分院 (vhyl)' };
 
 function showMachineFirstRun() {
   const modal = document.getElementById('machine-modal');
@@ -389,7 +388,7 @@ function showMachineFirstRun() {
   function renderPick() {
     box.innerHTML =
       '<h2>這台電腦在哪個院區？</h2>' +
-      '<p>用來判讀檢驗值的正常範圍 — 不同院區試劑校正不同。設定一次後不再詢問（可到選項頁更改）。</p>' +
+      '<p>會套用該院區的 API 網址、報告表頭與參考值。設定一次後不再詢問（可到選項頁更改）。</p>' +
       '<div class="machine-choices">' +
         '<button data-m="vhtt">臺東分院<br>(vhtt)</button>' +
         '<button data-m="vhyl">玉里分院<br>(vhyl)</button>' +
@@ -402,7 +401,7 @@ function showMachineFirstRun() {
     box.innerHTML =
       '<div class="machine-confirm">' +
         '<h2>確認院區</h2>' +
-        '<p>你選的是 <strong>' + MACHINE_LABELS[m] + '</strong>，確認？</p>' +
+        '<p>你選的是 <strong>' + SITES[m].label + '</strong>，確認？</p>' +
         '<div class="row">' +
           '<button class="back">重選</button>' +
           '<button class="ok">確認</button>' +
