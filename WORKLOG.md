@@ -1,5 +1,16 @@
 # WORKLOG
 
+## 2026-12-23 — icon 改用 Pantone 2027 年度色
+
+- 作者：claude（Claude Code，vhyl；與 YC 共同）
+- 範圍：manifest
+- 變更：修改
+- 檔案：icon16.png、icon48.png、icon128.png
+- 原因：YC 覺得原本深藍黑底不好看，指定改用 2027 年度色。
+- 內容：底色 Aqua Splash（PANTONE 14-4812，螢幕近似色 #85CED1）；「玉」字與外框改深藍綠 #123B40，一點用白色；16、48 像素的筆畫加粗。
+- 測試：三種尺寸在白、淺灰、深色底上都看得清楚；檔名與尺寸不變。
+- 影響：重跑安裝腳本並重新載入後換新 icon；功能不變。
+
 ## 2026-12-23 — 安裝說明校正
 
 - 作者：claude（Claude Code，vhyl；與 YC 共同）
