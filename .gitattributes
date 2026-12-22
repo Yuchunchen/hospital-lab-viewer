@@ -24,3 +24,21 @@
 *.woff          binary
 *.woff2         binary
 *.ttf           binary
+
+# Kept out of the GitHub zip that clinics install (scripts/install.ps1).
+# Never list a file the extension loads at runtime.
+/.gitattributes        export-ignore
+/.gitignore            export-ignore
+/AGENTS.md             export-ignore
+/CLAUDE.md             export-ignore
+/PROJECT_CONTEXT.md    export-ignore
+/WORKLOG.md            export-ignore
+/docs                  export-ignore
+/mockups               export-ignore
+/patterns              export-ignore
+/dist                  export-ignore
+/package.json          export-ignore
+/sync-patterns.js      export-ignore
+/scripts/validate.js         export-ignore
+/scripts/build-json.js       export-ignore
+/scripts/test-refhistory.js  export-ignore

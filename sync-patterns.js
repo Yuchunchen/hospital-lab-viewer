@@ -7,8 +7,8 @@
  * when runtime fetch from GitHub is unavailable (no network, GitHub
  * blocked, first-time install).
  *
- * Source of truth: hospital-lab-patterns repo
- *   https://github.com/Yuchunchen/hospital-lab-patterns
+ * Source of truth: patterns/ in this repo (merged from the former
+ * hospital-lab-patterns repo on 2026-12-23).
  *
  * Outputs:
  *   normalizers.js          — copied; exposes window.HOSPITAL_LAB_PATTERNS_NORMALIZERS
@@ -16,17 +16,17 @@
  *   patterns-computed.js    — copied as-is from patterns/computed.js
  *
  * Re-run after every pattern change:
- *   node sync-patterns.js
+ *   npm run release   (validate + test + build-json + this script)
  *   # then reload the extension at chrome://extensions
  */
 
 const fs   = require('fs');
 const path = require('path');
 
-const PATTERNS = path.resolve(__dirname, '..', 'hospital-lab-patterns', 'patterns');
+const PATTERNS = path.resolve(__dirname, 'patterns');
 
 if (!fs.existsSync(PATTERNS)) {
-  console.error('✗ patterns repo not found at: ' + PATTERNS);
+  console.error('✗ patterns folder not found at: ' + PATTERNS);
   process.exit(1);
 }
 
@@ -37,14 +37,12 @@ function banner(sources) {
     '// ════════════════════════════════════════════════════════════════════════════',
     '// AUTO-GENERATED FILE — DO NOT EDIT DIRECTLY',
     '//',
-    '// Source of truth: hospital-lab-patterns repo (' + sources + ')',
-    '//   https://github.com/Yuchunchen/hospital-lab-patterns',
+    '// Source of truth: patterns/ (' + sources + ')',
     '//',
     '// To update:',
-    '//   1. Edit ../hospital-lab-patterns/patterns/<file>.js',
-    '//   2. git commit + git push (in the patterns repo)',
-    '//   3. cd hospital-lab-viewer && node sync-patterns.js',
-    '//   4. Reload the extension at chrome://extensions',
+    '//   1. Edit patterns/<file>.js',
+    '//   2. npm run release',
+    '//   3. Reload the extension at chrome://extensions',
     '//',
     '// Synced at: ' + new Date().toISOString(),
     '// ════════════════════════════════════════════════════════════════════════════',

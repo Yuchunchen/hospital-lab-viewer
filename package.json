@@ -1,0 +1,15 @@
+{
+  "name": "hospital-lab-viewer",
+  "description": "Outpatient lab/imaging report extension (vhtt + vhyl) and its pattern catalog",
+  "private": true,
+  "main": "patterns/index.js",
+  "scripts": {
+    "validate": "node scripts/validate.js",
+    "test": "node scripts/test-refhistory.js",
+    "build-json": "node scripts/build-json.js",
+    "sync": "node sync-patterns.js",
+    "release": "npm run validate && npm test && npm run build-json && npm run sync"
+  },
+  "author": "yuchunchen",
+  "license": "UNLICENSED"
+}

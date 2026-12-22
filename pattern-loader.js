@@ -20,7 +20,7 @@
  */
 
 (function () {
-  const PATTERNS_URL = 'https://raw.githubusercontent.com/Yuchunchen/hospital-lab-patterns/main/dist/patterns.json';
+  const PATTERNS_URL = 'https://raw.githubusercontent.com/Yuchunchen/hospital-lab-viewer/main/dist/patterns.json';
   const CACHE_KEY    = 'patterns_v0_3_raw';     // bumped: stores raw text now, not rehydrated
   const CACHE_TTL_MS = 24 * 60 * 60 * 1000;     // 24h
 

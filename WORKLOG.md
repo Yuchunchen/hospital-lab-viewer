@@ -1,5 +1,22 @@
 # WORKLOG
 
+## 2026-12-23 — 判讀規則由 hospital-lab-patterns 併入本 repo；1.5.0 改抓新網址
+
+- 作者：claude（Claude Code，vhyl；與 YC 共同）
+- 範圍：catalog、build、pattern-loader、docs
+- 變更：新增、修改
+- 檔案：patterns/、scripts/validate.js、scripts/test-refhistory.js、scripts/build-json.js、dist/patterns.json、package.json、sync-patterns.js、pattern-loader.js、resident.js、.gitattributes、.gitignore、AGENTS.md、README.md、PROJECT_CONTEXT.md、docs/；mapping.js、normalizers.js、patterns-computed.js（自動產生，只有檔頭與註解改變）
+- 原因：reporter 停用後（YC 2026-12-23）只剩本 repo 使用這套規則；分成兩個 repo 時改一條規則要 commit 兩次，內建規則也容易晚同步。
+- 內容：
+  1. 從 patterns repo `915ea9c` 搬入規則、驗證與測試，移除 reporter manifest 與快照中的 `reporter_manifest`、`reporter_categories`、`reporter_computed`。
+  2. `npm run release` 一次完成驗證、參考值測試、`dist/patterns.json` 與內建規則。
+  3. `pattern-loader.js` 改抓本 repo `main` 的 `dist/patterns.json`，隨 1.5.0 一起更新。
+  4. 門診下載的 zip 以 `export-ignore` 排除規則原始檔、建置檔與內部文件。
+  5. 文件改寫成單一 repo。已完成的 TASK_BRIEF、session 快照、查核紀錄、workflow-changelog、兩份 SOP 操作手冊（內容已在 PROJECT_CONTEXT § 5、§ 9）與 git 歷史留在舊 repo，沒有搬。
+  6. AGENTS.md 原本對 push 的規定前後矛盾，改成：分支可直接推，推 `main` 前先問 YC。
+- 測試：與 patterns `915ea9c` 逐項比對，catalog 94、viewer 66、A5 15、計算值與參考值解析全部相同；參考值測試 33/33；同一組假資料在 main 與本分支產生的報告單 8 種組合（性別 × 院區 × A4／A5）完全相同；1.4.0 與 1.5.0 的 loader 讀新 `patterns.json` 結果相同；下載檔內容在瀏覽器以假的 chrome API 開 popup、dashboard、cxr、resident、options 都沒有錯誤。尚未在 Chrome 以外掛形式載入，也未在門診真機驗證。
+- 影響：併入 `main` 之前門診沒有任何變化。併入後，1.4.0 以前的外掛仍抓舊網址，所以全部更新到 1.5.0 之前，規則要同時發布到舊 repo（PROJECT_CONTEXT § 2）。
+
 ## 2026-12-23 — sync patterns：新增 CRP（C 反應蛋白），門診報告版面不變
 
 - 作者：claude（Claude Code，vhyl；與 YC 共同）

@@ -17,7 +17,7 @@
 - **📊 DM 腎病個案管理**：貼一串病歷號批次篩檢 UACR／血糖／HbA1c／Cr、EKG／ABI／PVR／眼底、DM 衛教，判斷四種收案資格，可匯出 CSV、批次列印。
 - **🩻 健檢報告**：CXR／骨密（BMD）／冠脈鈣化（CAC）／低劑量肺 CT（LDCT）報告批次整理成中文白話摘要，標出異常。
 - **🏠 住民關注清單個人報告（玉里後院區，1.5.0）**：每日清單首頁（院內網路資料夾上的 HTML）點住民姓名，直接開本外掛的個人檢驗報告頁（`resident.html`），點開當下向 ernode 抓值，近 6 次採檢列成趨勢表。病歷號放在連結 `#` 之後，只在這台電腦內傳給外掛頁，不會送到任何網站；開清單的瀏覽器（Chrome 或 Edge）要裝本外掛並填好 OPSID。
-- **規則自動更新**：判讀規則來自 [hospital-lab-patterns](https://github.com/Yuchunchen/hospital-lab-patterns)，門診電腦 24 小時內自動拿到新版，**不用重新安裝外掛**；外掛程式本身改版才需要重跑下方腳本。
+- **規則自動更新**：判讀規則在本 repo 的 `patterns/`，門診電腦 24 小時內自動拿到新版，**不用重新安裝外掛**；外掛程式本身改版才需要重跑下方腳本。
 
 ## 環境需求
 
@@ -175,11 +175,11 @@ Windows「開始」→ 輸入 `powershell` → 開「Windows PowerShell」→ �
 
 ## 開發者
 
-判讀規則、參考值與計算值全部來自 sibling repo [hospital-lab-patterns](https://github.com/Yuchunchen/hospital-lab-patterns)。`mapping.js`、`normalizers.js`、`patterns-computed.js` 由 `node sync-patterns.js` 產生，**不要手改**。
+判讀規則、參考值與計算值都在 `patterns/`（2026-12-23 由 [hospital-lab-patterns](https://github.com/Yuchunchen/hospital-lab-patterns) 併入，舊紀錄留在該 repo）。`dist/patterns.json`、`mapping.js`、`normalizers.js`、`patterns-computed.js` 由 `npm run release` 產生，**不要手改**。開發請用 `git clone`：從 GitHub 下載的 zip 只含外掛執行檔，不含規則原始檔與內部文件。
 
 ```powershell
-# patterns 改完後（在 hospital-lab-viewer 資料夾）
-node sync-patterns.js
+# 改完 patterns\ 後（在 hospital-lab-viewer 資料夾；需要 Node.js，不必 npm install）
+npm run release     # 驗證 → 參考值測試 → dist/patterns.json → 內建規則
 # 開發機直接載入 git 工作目錄：chrome://extensions → 載入未封裝項目 → 選本資料夾
 ```
 
@@ -200,11 +200,25 @@ hospital-lab-viewer/
 ├── llm-translate.js          翻譯後端（mock／Gemini／Claude／OpenAI）
 ├── options.html / options.js 設定頁
 ├── scripts/install.ps1       一鍵下載腳本（與本 README 內嵌版相同）
-├── sync-patterns.js          從 hospital-lab-patterns 重產自動產生檔
+├── patterns/                 判讀規則唯一來源（catalog、版面 manifest、計算值、參考值解析）
+├── dist/patterns.json        自動產生：執行期規則快照（門診外掛從 main 抓這個檔）
+├── scripts/*.js              規則驗證、參考值測試、產生 dist
+├── sync-patterns.js          由 patterns/ 重產 mapping.js 等內建規則
+├── docs/、PROJECT_CONTEXT.md 規則欄位說明、維護 SOP、新機器設定
 ├── AGENTS.md                 repo 規則（Claude、Codex 共用）
 ├── CLAUDE.md                 以 @AGENTS.md 匯入（Claude 專屬補充）
 └── WORKLOG.md                變更紀錄（繁體中文）
 ```
+
+### 其他專案要用這套規則
+
+直接讀公開的 JSON，不需要 clone：
+
+```
+https://raw.githubusercontent.com/Yuchunchen/hospital-lab-viewer/main/dist/patterns.json
+```
+
+`catalog` 是全部檢驗項目，正規表示式存成 `{"__regex": [source, flags]}`，`normalize` 是函式名稱（見 `patterns/normalizers.js`）；欄位說明見 [docs/pattern-spec.md](docs/pattern-spec.md)。
 
 隱私：**永遠不要 commit 真實病歷號、姓名或 API 回應**；`examples/`、`data/` 已列入 `.gitignore`。
 

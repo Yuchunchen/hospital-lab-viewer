@@ -1,16 +1,14 @@
 // ════════════════════════════════════════════════════════════════════════════
 // AUTO-GENERATED FILE — DO NOT EDIT DIRECTLY
 //
-// Source of truth: hospital-lab-patterns repo (catalog.js + viewer.js + normalizers.js + lib/resolveRef.js)
-//   https://github.com/Yuchunchen/hospital-lab-patterns
+// Source of truth: patterns/ (catalog.js + viewer.js + normalizers.js + lib/resolveRef.js)
 //
 // To update:
-//   1. Edit ../hospital-lab-patterns/patterns/<file>.js
-//   2. git commit + git push (in the patterns repo)
-//   3. cd hospital-lab-viewer && node sync-patterns.js
-//   4. Reload the extension at chrome://extensions
+//   1. Edit patterns/<file>.js
+//   2. npm run release
+//   3. Reload the extension at chrome://extensions
 //
-// Synced at: 2026-12-08T23:44:51.656Z
+// Synced at: 2026-12-22T22:21:03.383Z
 // ════════════════════════════════════════════════════════════════════════════
 'use strict';
 
@@ -62,8 +60,8 @@ if (typeof window !== 'undefined') {
  *   1. Single source of truth: every test pattern lives here ONCE.
  *   2. Human-readable: organised by clinical category with comments.
  *   3. Universal fields only — NO app-specific layout (page/col/section/cat).
- *      Each consuming app (viewer / reporter) has its own manifest that
- *      picks ids from this catalog and adds layout / overrides.
+ *      The manifest (viewer.js) picks ids from this catalog and adds
+ *      layout / overrides.
  *
  * "Track-only" patterns (detect but don't render anywhere) just live here
  * and aren't referenced by any manifest.
@@ -1192,7 +1190,7 @@ if (typeof window !== 'undefined') {
  * To add a test to the printout:
  *   1. Make sure it exists in catalog.js (add it there if it doesn't).
  *   2. Append a manifest entry below in the appropriate section/column.
- *   3. Run `node sync-patterns.js` from hospital-lab-viewer/.
+ *   3. Run `npm run release` from the repo root.
  *
  * Two equivalent forms accepted:
  *   - String: just the id        e.g.  'WBC'
@@ -1408,7 +1406,7 @@ var TEST_MAP = VIEWER_CATALOG;
 if (typeof window !== "undefined") {
   window.TEST_MAP        = TEST_MAP;
   window.VIEWER_CATALOG  = VIEWER_CATALOG;
-  window.HOSPITAL_LAB_PATTERNS_BUNDLED_AT = "2026-12-08T23:44:51.656Z";
+  window.HOSPITAL_LAB_PATTERNS_BUNDLED_AT = "2026-12-22T22:21:03.383Z";
 }
 'use strict';
 

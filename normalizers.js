@@ -1,16 +1,14 @@
 // ════════════════════════════════════════════════════════════════════════════
 // AUTO-GENERATED FILE — DO NOT EDIT DIRECTLY
 //
-// Source of truth: hospital-lab-patterns repo (normalizers.js)
-//   https://github.com/Yuchunchen/hospital-lab-patterns
+// Source of truth: patterns/ (normalizers.js)
 //
 // To update:
-//   1. Edit ../hospital-lab-patterns/patterns/<file>.js
-//   2. git commit + git push (in the patterns repo)
-//   3. cd hospital-lab-viewer && node sync-patterns.js
-//   4. Reload the extension at chrome://extensions
+//   1. Edit patterns/<file>.js
+//   2. npm run release
+//   3. Reload the extension at chrome://extensions
 //
-// Synced at: 2026-12-08T23:44:51.645Z
+// Synced at: 2026-12-22T22:21:03.366Z
 // ════════════════════════════════════════════════════════════════════════════
 'use strict';
 

@@ -186,7 +186,7 @@ function rsRenderTrend(tr, info) {
       let tds;
       if (!test) {
         tds = tr.cols.map(() => '<td class="none">尚未支援</td>').join('') || '<td class="none">尚未支援</td>';
-        notes.push(`${it.label}：小幫手的判讀規則還沒有這一項（需先在 hospital-lab-patterns 新增）。`);
+        notes.push(`${it.label}：小幫手的判讀規則還沒有這一項（需先在 patterns/catalog.js 新增）。`);
       } else {
         tds = tr.cols.map(k => {
           const cell = tr.cells[it.id] && tr.cells[it.id][k];

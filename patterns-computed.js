@@ -1,33 +1,27 @@
 // ════════════════════════════════════════════════════════════════════════════
 // AUTO-GENERATED FILE — DO NOT EDIT DIRECTLY
 //
-// Source of truth: hospital-lab-patterns repo (computed.js)
-//   https://github.com/Yuchunchen/hospital-lab-patterns
+// Source of truth: patterns/ (computed.js)
 //
 // To update:
-//   1. Edit ../hospital-lab-patterns/patterns/<file>.js
-//   2. git commit + git push (in the patterns repo)
-//   3. cd hospital-lab-viewer && node sync-patterns.js
-//   4. Reload the extension at chrome://extensions
+//   1. Edit patterns/<file>.js
+//   2. npm run release
+//   3. Reload the extension at chrome://extensions
 //
-// Synced at: 2026-12-08T23:44:51.663Z
+// Synced at: 2026-12-22T22:21:03.392Z
 // ════════════════════════════════════════════════════════════════════════════
 'use strict';
 
 /**
- * computed.js — Derived-value formulas shared by viewer and reporter.
+ * computed.js — Derived-value formulas (eGFR, CKD staging, hepatitis display…).
  *
  * Each computation has:
  *   id        unique string
- *   needs     ids of source patterns (looked up from viewer/reporter
- *             catalogs by the consumer)
+ *   needs     ids of source patterns (looked up from the resolved
+ *             catalog by the consumer)
  *   compute   pure function — receives an input bag keyed by `needs` ids,
  *             returns the computed value (number, string, or {value, tag}).
  *   meta      optional display info {unit, ref, hi, lo}
- *
- * The implementations here mirror those embedded in
- * hospital-lab-viewer/report.js and hospital-lab-reporter/hospital-lab-data.html
- * so that consumers can move to this file without behaviour changes.
  */
 
 // ─── eGFR via CKD-EPI 2021 (race-free) ───────────────────────────────────
