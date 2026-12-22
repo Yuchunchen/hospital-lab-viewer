@@ -43,17 +43,21 @@
     .panel-head h2 { margin: 0; font-size: 20px; color: #1e4646; }
     .panel-head .hint { font-size: 12px; color: var(--muted); }
     .panel-head button { border: 1px solid #b9cfca; background: #fff; border-radius: 7px; padding: 3px 12px; font-size: 13px; color: #245f58; }
-    .scroll { overflow-x: auto; }
-    table.trend { width: 100%; min-width: 640px; border-collapse: collapse; font-variant-numeric: tabular-nums; font-size: 14px; }
-    table.trend th, table.trend td { padding: 8px 18px; border-bottom: 1px solid #e3ebe8; text-align: right; white-space: nowrap; }
-    table.trend th:first-child, table.trend td:first-child { text-align: left; }
-    table.trend thead th { background: #e6eeec; font-size: 12px; color: #355352; font-weight: 700; }
-    table.trend thead th small { display: block; font-weight: 500; }
-    table.trend tr.grp td { background: #f2f7f5; color: var(--teal); font-weight: 700; font-size: 13px; padding-block: 5px; }
-    table.trend td .unit { margin-left: 6px; font-size: 11px; color: var(--muted); }
-    table.trend td.hi { color: var(--hi); font-weight: 700; }
-    table.trend td.lo { color: var(--lo); font-weight: 700; }
-    table.trend td.none { color: var(--muted); font-size: 12px; }
+    .groups { columns: 2 350px; column-gap: 26px; padding: 0 18px 12px; }
+    .grp { break-inside: avoid; padding-top: 10px; }
+    .grp h3 { margin: 0; padding: 4px 10px; background: #e6eeec; border-radius: 6px; color: var(--teal); font-size: 13px; }
+    .grp table { width: 100%; table-layout: fixed; border-collapse: collapse; font-variant-numeric: tabular-nums; }
+    .grp th, .grp td { padding: 5px 4px; border-bottom: 1px solid #e3ebe8; vertical-align: top; font-size: 14px; line-height: 1.35; overflow-wrap: anywhere; }
+    .grp th { width: 37%; padding-left: 10px; text-align: left; font-weight: 600; }
+    .grp td { text-align: right; }
+    .grp small { display: block; font-size: 11px; font-weight: 400; color: var(--muted); }
+    .grp .v { font-weight: 600; padding: 0 3px; border-radius: 3px; }
+    .grp .v.last { background: #dde3e1; }
+    .grp .v.hi { color: var(--hi); font-weight: 700; }
+    .grp .v.lo { color: var(--lo); font-weight: 700; }
+    .grp .v.mid { color: #a85a00; font-weight: 700; }
+    .grp td.none { color: var(--muted); font-size: 12px; }
+    .others-head { margin: 4px 18px 0; padding-top: 12px; border-top: 1px solid #cfdcd8; font-size: 16px; color: #1e4646; }
     .foot { margin: 0; padding: 10px 18px; font-size: 12px; color: var(--muted); border-top: 1px solid #e3ebe8; }
     .foot:empty { display: none; }
     dl.notes { margin: 0; }
@@ -62,6 +66,16 @@
     dl.notes dd { margin: 0; white-space: pre-wrap; overflow-wrap: anywhere; }
     dl.notes dd small { color: var(--muted); margin-right: 8px; }
     dl.notes mark { background: #e3f0ec; color: #035a50; font-weight: 700; border-radius: 3px; padding: 0 3px; }
+    /* 浮出模式：清單上已有病房床號、原因與護理紀錄，這裡只留身分列與檢驗值 */
+    .embed body { background: #fff; }
+    .embed .sitebar, .embed .crumb, .embed .scope, .embed h1, .embed #cards, .embed #notes-panel, .embed .status:not(.error):not(.busy) { display: none; }
+    .embed .wrap { max-width: none; padding: 0; }
+    .embed main { padding: 0 0 4px; }
+    .embed .mast { padding: 10px 18px 6px; align-items: center; }
+    .embed .status, .embed .alert { margin: 6px 18px; }
+    .embed .panel { border: 0; border-radius: 0; margin: 0; }
+    .embed .panel-head { padding: 0 18px; }
+    .embed .panel-head h2 { display: none; }
     @media (max-width: 620px) { dl.notes > div { grid-template-columns: 1fr; gap: 2px; } .latest { text-align: left; } }
     @media print { .panel-head button, .alert button { display: none; } body { background: #fff; } }
   </style>
@@ -84,10 +98,12 @@
     <section class="panel" id="trend-panel" hidden>
       <div class="panel-head">
         <h2>檢驗趨勢</h2>
-        <span class="hint">依採檢時間，新到舊</span>
+        <span class="hint">每項最近 3 次，最新在最右邊</span>
         <button type="button" id="refresh">重新抓取</button>
       </div>
-      <div class="scroll"><table class="trend" id="trend"></table></div>
+      <div class="groups" id="trend"></div>
+      <h2 class="others-head" id="others-head" hidden>其他檢驗</h2>
+      <div class="groups" id="others"></div>
       <p class="foot" id="trend-foot"></p>
     </section>
     <section class="panel" id="notes-panel" hidden>
