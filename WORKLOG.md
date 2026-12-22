@@ -1,5 +1,20 @@
 # WORKLOG
 
+## 2026-12-23 — 移除「DM 腎病個案管理」視窗
+
+- 作者：claude（Claude Code，vhyl；與 YC 共同）
+- 範圍：popup、dashboard、lab-core、manifest、docs
+- 變更：移除
+- 檔案：dashboard.html、dashboard.js（刪除）；popup.html、popup.js、lab-core.js、manifest.json、cxr.js、patterns/catalog.js（註解）、README.md、AGENTS.md、PROJECT_CONTEXT.md；mapping.js 等由 release 重產
+- 原因：YC 2026-12-23 決定不再需要。
+- 內容：
+  1. 移除 popup 按鈕、視窗程式，以及 popup 接收「從個案管理開報告」的段落。
+  2. 移除 lab-core 沒有任何畫面使用的 registry 函式與 IndexedDB store。
+  3. EKG／ABI／PVR／眼底／DM 衛教的規則仍留在 catalog（track-only），`dist/patterns.json` 內容不變。
+  4. 四種收案資格的判斷邏輯與 CSV 匯出要找回時，見本 commit 之前的 `dashboard.js`。
+- 測試：validate 全過、參考值測試 33/33；以假的 chrome API 與假資料在瀏覽器測試 popup 查詢、送清單到健檢報告、健檢報告抓取、住民報告頁與選項頁，都沒有錯誤。未連真實 ernode。
+- 影響：隨 1.5.0 發布，門診更新後 popup 只剩「報告查詢」與「健檢報告」。
+
 ## 2026-12-23 — 選院區就套用 API 網址與報告表頭；快取依院區分開
 
 - 作者：claude（Claude Code，vhyl；與 YC 共同）

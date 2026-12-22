@@ -8,13 +8,12 @@
 > - **唯一固定的對外連線是下載公開規則**：每 24 小時從 GitHub 下載 `patterns.json`（判讀規則與參考值，不帶任何病患資料）。
 > - **健檢影像報告翻譯預設不連網**（mock 模式）。若在健檢報告視窗改用 Gemini／Claude／OpenAI，**影像報告內文會送到該服務**；啟用前請確認符合院內資安規範。
 
-門診打開小幫手 → 輸入病歷號（可多位）→ 一鍵產生病人衛教用的檢驗報告單（A4 橫式，彩色或黑白），異常值依本院區參考值標示。同一個入口也能開「DM 腎病個案管理」批次篩檢與「健檢報告」批次翻譯。版本與變更見 `WORKLOG.md`。
+門診打開小幫手 → 輸入病歷號（可多位）→ 一鍵產生病人衛教用的檢驗報告單（A4 橫式，彩色或黑白），異常值依本院區參考值標示。同一個入口也能開「健檢報告」批次翻譯。版本與變更見 `WORKLOG.md`。
 
 - **報告查詢與列印**：單人或多人批次；🎨 彩色（紅＝高、藍＝低）／🖨️ 黑白（粗體＋底線／粗體＋斜體）；另有 A5 單表版型。
 - **腎臟病分期**：eGFR（CKD-EPI 2021）→ CKD 分期 → KDIGO 風險 → 臺灣 CKD 分類 → 早期 CKD 收案判定；UACR／UPCR 分級。
 - **肝炎、HIV 區塊**：HBsAg／Anti-HBs／Anti-HCV 定性加效價；HIV 區塊可勾選開關。
 - **參考值依院區、性別、年齡與時間**：玉里與臺東試劑不同，參考值分開維護；改版前後的報告用當時的參考值判讀。
-- **📊 DM 腎病個案管理**：貼一串病歷號批次篩檢 UACR／血糖／HbA1c／Cr、EKG／ABI／PVR／眼底、DM 衛教，判斷四種收案資格，可匯出 CSV、批次列印。
 - **🩻 健檢報告**：CXR／骨密（BMD）／冠脈鈣化（CAC）／低劑量肺 CT（LDCT）報告批次整理成中文白話摘要，標出異常。
 - **🏠 住民關注清單個人報告（玉里後院區，1.5.0）**：每日清單首頁（院內網路資料夾上的 HTML）點住民姓名，直接開本外掛的個人檢驗報告頁（`resident.html`），點開當下向 ernode 抓值，近 6 次採檢列成趨勢表。病歷號放在連結 `#` 之後，只在這台電腦內傳給外掛頁，不會送到任何網站；開清單的瀏覽器（Chrome 或 Edge）要裝本外掛並填好 OPSID。
 - **規則自動更新**：判讀規則在本 repo 的 `patterns/`，門診電腦 24 小時內自動拿到新版，**不用重新安裝外掛**；外掛程式本身改版才需要重跑下方腳本。
@@ -185,7 +184,7 @@ npm run release     # 驗證 → 參考值測試 → dist/patterns.json → 內�
 ```
 hospital-lab-viewer/
 ├── manifest.json             Chrome 擴充功能 manifest（MV3）
-├── popup.html / popup.js     主入口：病歷號輸入、報告查詢、開 Dashboard／健檢報告
+├── popup.html / popup.js     主入口：病歷號輸入、報告查詢、開健檢報告
 ├── report.js                 列印用報告單（A4 橫式、A5 單表）
 ├── report-viewer.html/js     列印用 iframe 檢視頁
 ├── lab-core.js               ernode／opdweb 抓取、IndexedDB 快取、子頁補值
@@ -193,7 +192,6 @@ hospital-lab-viewer/
 ├── mapping.js                自動產生：內建規則（離線備援）
 ├── normalizers.js            自動產生：單位換算
 ├── patterns-computed.js      自動產生：eGFR、CKD 分期、肝炎等計算值
-├── dashboard.html/js         DM 腎病個案管理（批次篩檢）
 ├── cxr.html / cxr.js         健檢影像報告批次翻譯
 ├── resident.html / .js       住民關注清單點姓名開啟的個人檢驗報告（只對 file:// 頁開放）
 ├── llm-translate.js          翻譯後端（mock／Gemini／Claude／OpenAI）

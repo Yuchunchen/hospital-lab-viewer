@@ -8,7 +8,7 @@
 //   2. npm run release
 //   3. Reload the extension at chrome://extensions
 //
-// Synced at: 2026-12-22T22:21:03.392Z
+// Synced at: 2026-12-22T22:33:40.205Z
 // ════════════════════════════════════════════════════════════════════════════
 'use strict';
 

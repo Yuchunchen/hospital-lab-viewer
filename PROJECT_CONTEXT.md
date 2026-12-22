@@ -38,7 +38,7 @@ catalog it reads.
 | Part | Role | How it reaches the clinic |
 |---|---|---|
 | `patterns/` | Master catalog of test patterns, viewer manifest, normalizers, computed-value helpers | `dist/patterns.json` on `main`, fetched at runtime within 24h |
-| Extension (repo root) | Popup, reports, dashboard, CXR window, resident report | Downloaded from GitHub `main`, loaded as an **unpacked** extension on each machine |
+| Extension (repo root) | Popup, reports, CXR window, resident report | Downloaded from GitHub `main`, loaded as an **unpacked** extension on each machine |
 
 已停用或待封存的 repo：`hospital-lab-patterns`（舊規則 repo，過渡期仍供舊版外掛抓規則）、
 `hospital-lab-reporter`（洗腎／早期 CKD 個案管理，2026-12-23 停用）。
@@ -236,7 +236,7 @@ no reload — OPD picks up `dist/patterns.json` within 24h via runtime fetch.
 ### 健檢報告視窗（`cxr.html` / `cxr.js`）
 
 OPD handout（popup → A4 報表）之外，viewer 另有一個**獨立視窗**處理健檢影像
-批次翻譯，與門診 lab 報表流程完全分開（由 popup / dashboard 開啟）。
+批次翻譯，與門診 lab 報表流程完全分開（由 popup 開啟）。
 
 - **涵蓋四類**：CXR / BMD（骨密）/ CAC（冠脈鈣化）/ LDCT（低劑量肺 CT），各對應
   catalog 的 **track-only pattern**（match orderName，不抓數值）。

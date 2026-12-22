@@ -1,7 +1,7 @@
 'use strict';
 
 // ─── 註：core 工具（config / fetch / parseOrdersPage / IndexedDB / loadData /
-// enrich / registry）都搬到 lab-core.js,本檔只留 popup UI 邏輯。
+// enrich）都搬到 lab-core.js,本檔只留 popup UI 邏輯。
 
 // ─── Rendering ────────────────────────────────────────────────────────────────
 function el(tag, cls, html) {
@@ -330,7 +330,7 @@ async function refreshPatterns(forceRefresh) {
 }
 
 // ─── 統一入口：把 textarea 清單送到獨立視窗 ─────────────────────────────
-// popup 是唯一輸入點。按「DM腎病個案管理」/「健檢報告」時：把 textarea 原文
+// popup 是唯一輸入點。按「健檢報告」時：把 textarea 原文
 // 存進 chrome.storage.session（{text, ts}，帶 ts 讓相同清單再送也會觸發
 // onChanged）→ 若目標視窗已開就 focus（視窗端 storage.onChanged 自動重抓）,
 // 否則新開 chrome.windows.create。session 不持久化,關 Chrome 即清。
@@ -365,10 +365,6 @@ async function sendListToWindow(pageUrl, storageKey, opts) {
   }
   statusEl.textContent = `已送 ${valid.length} 筆病歷號到「${opts.label}」`;
   statusEl.className = 'status';
-}
-
-function openDashboardWindow() {
-  sendListToWindow('dashboard.html', 'dashboard_chartlist', { width: 1400, height: 900, label: 'DM腎病個案管理' });
 }
 
 function openCxrWindow() {
@@ -436,7 +432,6 @@ document.addEventListener('DOMContentLoaded', async () => {
   document.getElementById('patterns-status')?.addEventListener('click', () => refreshPatterns(true));
 
   document.getElementById('search-btn').addEventListener('click', () => doSearch(false));
-  document.getElementById('dashboard-btn')?.addEventListener('click', openDashboardWindow);
   document.getElementById('cxr-btn')?.addEventListener('click', openCxrWindow);
 
   input.addEventListener('keydown', e => {
@@ -447,17 +442,4 @@ document.addEventListener('DOMContentLoaded', async () => {
   });
   input.addEventListener('input',   () => updateHint(input.value));
   input.focus();
-
-  // Dashboard 的「報告」按鈕會把 chartno 寄存 chrome.storage.local,
-  // popup 開啟時偵測,有效期 5 分鐘,自動填入並 search。
-  try {
-    chrome.storage.local.get(['pendingChartno', 'pendingChartnoTs'], (r) => {
-      const ts = r && r.pendingChartnoTs;
-      if (r && r.pendingChartno && ts && (Date.now() - ts < 5 * 60 * 1000)) {
-        input.value = r.pendingChartno;
-        chrome.storage.local.remove(['pendingChartno', 'pendingChartnoTs']);
-        doSearch(false);
-      }
-    });
-  } catch (_) {}
 });

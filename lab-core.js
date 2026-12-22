@@ -1,17 +1,16 @@
 'use strict';
 
 // ════════════════════════════════════════════════════════════════════════════
-// lab-core.js — Shared utilities for popup.js (Tab 1 報告) 與
-// dashboard.js (Tab 2 篩檢 Dashboard，獨立視窗)。
+// lab-core.js — popup、健檢報告（cxr）、住民個人報告（resident）與選項頁
+// 共用的工具。
 //
 // 內容：CONFIG / loadConfig、splitChartInput / formatChartNo、
 // parseOrdersPage / fetchAllOrders / fetchIncremental、
-// IndexedDB (records / enrichCache / registry)、
-// buildSubpageUrl / fetchSubpageText / enrichMissingValues、loadData、
-// registry add/list/remove。
+// IndexedDB (records / enrichCache / cxrTranslations)、
+// buildSubpageUrl / fetchSubpageText / enrichMissingValues、loadData。
 //
-// 兩個入口都先載 lab-core.js，再載自己的 UI 檔。所有函式以 var/function 宣告
-// 為 global,popup.js / dashboard.js 直接使用。
+// 各入口都先載 lab-core.js，再載自己的 UI 檔。所有函式以 var/function 宣告
+// 為 global,各 UI 檔直接使用。
 // ════════════════════════════════════════════════════════════════════════════
 
 // ─── Config ───────────────────────────────────────────────────────────────────
@@ -398,16 +397,15 @@ async function fetchIncremental(chartno, cachedOrders, onProgress) {
 }
 
 // ─── IndexedDB Cache ──────────────────────────────────────────────────────────
-// DB_VER bump 4 → 5 (2026-05-21): 加 `registry` store 給 Dashboard 個案管理用。
+// DB_VER bump 4 → 5 (2026-05-21): 加 `registry` store（個案管理用，2026-12-23 移除）。
 // DB_VER bump 5 → 6 (2026-05-21): 加 `cxrTranslations` store 給健檢 CXR Tab
 //   存 LLM 翻譯結果（key = ordapno;value 帶 provider/model 以便換後端時失效）。
-// 既有 STORE / ENRICH_STORE / REGISTRY_STORE 不動;onupgradeneeded 用
+// 既有 STORE / ENRICH_STORE 不動;onupgradeneeded 用
 // if (!contains) 寫法,任何舊版本升上來都會補建欠缺的 store。
 var DB_NAME      = 'LabViewerCache';
 var DB_VER       = 6;
 var STORE        = 'records';
 var ENRICH_STORE = 'enrichCache';
-var REGISTRY_STORE = 'registry';
 var CXR_TX_STORE = 'cxrTranslations';
 var _db = null;
 
@@ -424,8 +422,6 @@ function openDB() {
         db.createObjectStore(STORE, { keyPath: 'key' });
       if (!db.objectStoreNames.contains(ENRICH_STORE))
         db.createObjectStore(ENRICH_STORE, { keyPath: 'ordapno' });
-      if (!db.objectStoreNames.contains(REGISTRY_STORE))
-        db.createObjectStore(REGISTRY_STORE, { keyPath: 'chartno' });
       if (!db.objectStoreNames.contains(CXR_TX_STORE))
         db.createObjectStore(CXR_TX_STORE, { keyPath: 'ordapno' });
     };
@@ -469,50 +465,6 @@ async function enrichCachePut(ordapno, text) {
   return new Promise((res, rej) => {
     const r = db.transaction(ENRICH_STORE, 'readwrite').objectStore(ENRICH_STORE)
                 .put({ ordapno: siteKey(ordapno), text, ts: Date.now() });
-    r.onsuccess = () => res();
-    r.onerror   = () => rej(r.error);
-  });
-}
-
-// ─── Registry (個案管理) ──────────────────────────────────────────────────
-// schema: { chartno, name, enrollDate, category, lastScreenDate, notes }
-//   chartno: '000000123X'
-//   category: 'Early-CKD' | 'Pre-ESRD' | 'DM'  (字串;同病人可多角色,以逗號分隔)
-async function registryPut(record) {
-  if (!record || !record.chartno) throw new Error('registryPut: chartno required');
-  const db = await openDB();
-  return new Promise((res, rej) => {
-    const r = db.transaction(REGISTRY_STORE, 'readwrite').objectStore(REGISTRY_STORE)
-                .put({ ...record, ts: Date.now() });
-    r.onsuccess = () => res();
-    r.onerror   = () => rej(r.error);
-  });
-}
-
-async function registryGet(chartno) {
-  if (!chartno) return null;
-  const db = await openDB();
-  return new Promise((res, rej) => {
-    const r = db.transaction(REGISTRY_STORE, 'readonly').objectStore(REGISTRY_STORE).get(chartno);
-    r.onsuccess = () => res(r.result || null);
-    r.onerror   = () => rej(r.error);
-  });
-}
-
-async function registryList() {
-  const db = await openDB();
-  return new Promise((res, rej) => {
-    const r = db.transaction(REGISTRY_STORE, 'readonly').objectStore(REGISTRY_STORE).getAll();
-    r.onsuccess = () => res(r.result || []);
-    r.onerror   = () => rej(r.error);
-  });
-}
-
-async function registryRemove(chartno) {
-  if (!chartno) return;
-  const db = await openDB();
-  return new Promise((res, rej) => {
-    const r = db.transaction(REGISTRY_STORE, 'readwrite').objectStore(REGISTRY_STORE).delete(chartno);
     r.onsuccess = () => res();
     r.onerror   = () => rej(r.error);
   });

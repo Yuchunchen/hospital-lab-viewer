@@ -1054,12 +1054,13 @@ const CATALOG = [
     displayName:'腹部超音波', category:'影像 / 文字報告' },
 
   // ═══════════════════════════════════════════════════════════════════════
-  // EXAMINATIONS (track-only — used by CKD/DM screening Dashboard)
+  // EXAMINATIONS (track-only — 目前沒有畫面使用)
   // ═══════════════════════════════════════════════════════════════════════
   // 為 TASK_BRIEF_ckd_screening_dashboard S1 加入。Pattern 只 match orderName
-  // (不 capture 數值) — Dashboard 端拿 orderDate / status，不需 lab value。
-  // 此 category「檢查」目前不在任何 manifest 裡，所以是 track-only：viewer /
-  // reporter 既有報表不會額外渲染。
+  // (不 capture 數值)。該 Dashboard 已於 2026-12-23 移除；規則保留供其他專案與
+  // 眼底鏡提醒（TASK_BRIEF_fundoscopy_reminder）使用。
+  // 此 category「檢查」目前不在任何 manifest 裡，所以是 track-only：既有報表
+  // 不會額外渲染。
   //
   // vhtt order name 實測（Phase 0, 2026-05-21）：
   //   EKG    : `E.K.G.(TT)`                       (unit: ER)

@@ -1,7 +1,7 @@
 'use strict';
 
 // ════════════════════════════════════════════════════════════════════════════
-// cxr.js — 健檢報告批次翻譯（獨立視窗，由 popup / dashboard 開啟）。
+// cxr.js — 健檢報告批次翻譯（獨立視窗，由 popup 開啟）。
 //
 // 涵蓋四類健檢影像：CXR / BMD（骨密）/ CAC（冠脈鈣化）/ LDCT（低劑量肺CT），
 // 各自對應 catalog track-only pattern（match orderName）。

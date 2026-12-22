@@ -1,6 +1,6 @@
 # TASK_BRIEF: Viewer — Fundoscopy(眼底鏡檢查) 一年內提醒 + 前次異常不漏看
 
-> **2026-12-23 註記**：規則已併入本 repo、reporter 停用；下文的 reporter 部分不再適用，只做 viewer。
+> **2026-12-23 註記**：規則已併入本 repo、reporter 停用；下文的 reporter 部分不再適用，只做 viewer。CKD/DM Dashboard 同日移除。
 >
 > **方向**：vhtt 提出（設計）＋ Claude Code 執行（大半徑：整合進 viewer/reporter）
 > **產出 session**：vhtt Cowork session, 2026-07-18
