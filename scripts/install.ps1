@@ -1,6 +1,6 @@
 ﻿# 玉鳳台院內報告小幫手（hospital-lab-viewer）下載安裝/更新（Windows PowerShell 5.1 以上）：整段貼進 PowerShell 視窗後按 Enter。
-# 下載 GitHub main 分支最新程式 → 桌面\hospital-lab-viewer。更新時資料夾路徑不變、只換內容（路徑決定外掛 ID，換路徑設定會遺失）。
-# 不改登錄檔、不改 Chrome 設定；最後一步（載入/重新載入）需在 Chrome 手動按。
+# 下載 GitHub main 分支最新程式 → 桌面\hospital-lab-viewer。更新時資料夾路徑不變、只換內容（瀏覽器是從這個路徑載入外掛）。
+# 不改登錄檔、不改瀏覽器設定；最後一步（載入/重新載入）需在 Chrome 或 Edge 手動按。
 & {
   [Net.ServicePointManager]::SecurityProtocol = 'Tls12'
   $ErrorActionPreference = 'Stop'
@@ -69,14 +69,19 @@
     if (-not (Test-Path -LiteralPath (Join-Path $dest 'manifest.json'))) { Fail "$dest\manifest.json 不存在，安裝未完成。" '請重新執行；持續發生請回報維護者。'; return }
     $clip = ''
     try { Set-Clipboard -Value $dest; $clip = '（路徑已複製到剪貼簿）' } catch { }
-    $chrome = @("$env:ProgramFiles\Google\Chrome\Application\chrome.exe", "${env:ProgramFiles(x86)}\Google\Chrome\Application\chrome.exe", "$env:LOCALAPPDATA\Google\Chrome\Application\chrome.exe") | Where-Object { Test-Path -LiteralPath $_ } | Select-Object -First 1
-    $opened = $false
-    if ($chrome) { try { Start-Process -FilePath $chrome -ArgumentList 'chrome://extensions'; $opened = $true } catch { } }
+    # 瀏覽器不允許從命令列打開擴充功能頁，只能先開瀏覽器，再請使用者自己輸入網址
+    $names = @()
+    foreach ($b in @(@('Chrome', 'Google\Chrome\Application\chrome.exe'), @('Edge', 'Microsoft\Edge\Application\msedge.exe'))) {
+      $exe = @($env:ProgramFiles, ${env:ProgramFiles(x86)}, $env:LOCALAPPDATA) | Where-Object { $_ } | ForEach-Object { Join-Path $_ $b[1] } | Where-Object { Test-Path -LiteralPath $_ } | Select-Object -First 1
+      if ($exe) { try { Start-Process -FilePath $exe -ArgumentList 'about:blank'; $names += $b[0] } catch { } }
+    }
     Write-Host ''
-    if (-not $opened) { Write-Host '找不到 Chrome：請自行開 Chrome，網址列輸入 chrome://extensions。' -ForegroundColor Yellow }
+    if ($names.Count -eq 0) { Write-Host '找不到 Chrome 或 Edge：請自行打開瀏覽器。' -ForegroundColor Yellow }
     Write-Host "已下載 $marker v$ver 到 $dest $clip" -ForegroundColor Green
-    Write-Host '首次安裝：在 chrome://extensions 右上開「開發人員模式」→ 按「載入未封裝項目」→ 貼上路徑（Ctrl+V）→「選擇資料夾」；再按工具列拼圖圖示把小幫手釘選，並到「選項」選院區、填 OPSID。'
-    Write-Host '更新：在擴充功能頁找到小幫手，按「重新載入」（圓形箭頭）；設定會保留。'
+    if ($names.Count -gt 0) { Write-Host "已打開：$($names -join '、')。要用哪個瀏覽器，就在那個瀏覽器做下面的步驟；兩個都要用就各做一次，設定也各自填。" }
+    Write-Host '先在網址列輸入：Chrome 用 chrome://extensions，Edge 用 edge://extensions，按 Enter。' -ForegroundColor Cyan
+    Write-Host '首次安裝：打開「開發人員模式」（Chrome 在右上角，Edge 在左側）→ 按「載入未封裝項目」（Edge 叫「載入解壓縮」）→ 貼上路徑（Ctrl+V）→「選擇資料夾」；再按工具列拼圖圖示把小幫手釘選，並到「選項」選院區、填 OPSID。'
+    Write-Host '更新：在擴充功能頁找到小幫手，按「重新載入」；設定會保留。'
     Write-Host '從 1.4 或更早的版本更新：外掛 ID 會改變、設定會清空，重新載入後會多出一張 v1.5.0 卡片，舊的 1.4 卡片（已停用）請移除；再釘選新的小幫手，到「選項」選院區、填 OPSID 並儲存（只需一次）。' -ForegroundColor Yellow
   } finally {
     Remove-Item -LiteralPath $tmp -Recurse -Force -ErrorAction SilentlyContinue

@@ -1,5 +1,18 @@
 # WORKLOG
 
+## 2026-12-23 — 支援在 Edge 安裝
+
+- 作者：claude（Claude Code，vhyl；與 YC 共同）
+- 範圍：docs、build
+- 變更：修改
+- 檔案：scripts/install.ps1、README.md
+- 原因：YC 要求 Edge 也要安裝；玉里電腦的 HTML 預設用 Edge 開，雙擊住民關注清單就會用到。
+- 內容：
+  1. 安裝腳本會打開這台電腦有的 Chrome 與 Edge，並印出兩者的步驟；README 改成對照表，按鈕名稱依 Edge 159 繁中介面。
+  2. 修正：腳本原本說會開 `chrome://extensions`，實測 Chrome 與 Edge 都只會開新分頁，改為請使用者自己輸入網址。
+- 測試：Edge 159（空白設定檔、假 ernode、假清單）住民報告浮出等 23 項全過，popup、選項、健檢、列印檢視頁載入沒有錯誤。安裝腳本在 PowerShell 5.1 以測試桌面、假瀏覽器路徑實跑：兩種瀏覽器都有、只有 Chrome、只有 Edge（從 1.4 更新）、都沒有、git 資料夾、同名其他資料夾，六種都正確。未連真實 ernode。
+- 影響：外掛程式不變，同一個資料夾可同時給兩個瀏覽器用；設定各自獨立。
+
 ## 2026-12-23 — icon 改用 Pantone 2027 年度色
 
 - 作者：claude（Claude Code，vhyl；與 YC 共同）

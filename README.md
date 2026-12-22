@@ -4,7 +4,7 @@
 
 > **保護病患資料是本工具的前提**
 > - **只在院內網路、只用醫院既有系統**：資料來源是院內 ernode 醫令查詢與 opdweb 報告頁，需填操作人員代號（OPSID）；院外或 VPN 外打不開。本工具不提供任何繞過院內權限的方式。
-> - **不設伺服器、不回傳病患資料**：查過的報告只快取在**這台電腦的 Chrome**（IndexedDB，6 小時內重用），不上傳到任何自建伺服器，沒有分析或追蹤程式。
+> - **不設伺服器、不回傳病患資料**：查過的報告只快取在**這台電腦的瀏覽器**（IndexedDB，6 小時內重用），不上傳到任何自建伺服器，沒有分析或追蹤程式。
 > - **唯一固定的對外連線是下載公開規則**：每 24 小時從 GitHub 下載 `patterns.json`（判讀規則與參考值，不帶任何病患資料）。
 > - **健檢影像報告翻譯預設不連網**（mock 模式）。若在健檢報告視窗改用 Gemini／Claude／OpenAI，**影像報告內文會送到該服務**；啟用前請確認符合院內資安規範。
 
@@ -15,13 +15,13 @@
 - **肝炎、HIV 區塊**：HBsAg／Anti-HBs／Anti-HCV 定性加效價；HIV 區塊可勾選開關。
 - **參考值依院區、性別、年齡與時間**：玉里與臺東試劑不同，參考值分開維護；改版前後的報告用當時的參考值判讀。
 - **🩻 健檢報告**：CXR／骨密（BMD）／冠脈鈣化（CAC）／低劑量肺 CT（LDCT）報告批次整理成中文白話摘要，標出異常。
-- **🏠 住民關注清單個人報告（玉里後院區，1.5.0）**：每日清單首頁（院內網路資料夾上的 HTML）點住民姓名，個人檢驗報告（`resident.html`）直接浮在姓名旁、不換頁（Ctrl+點選開新分頁）。點開當下向 ernode 抓值，每項列最近 3 次。病歷號放在連結 `#` 之後，只在這台電腦內傳給外掛頁，不會送到任何網站；清單要用裝了本外掛、填好 OPSID 的 **Chrome** 開；直接雙擊檔案可能會用 Edge 開，那樣點不開報告。
+- **🏠 住民關注清單個人報告（玉里後院區，1.5.0）**：每日清單首頁（院內網路資料夾上的 HTML）點住民姓名，個人檢驗報告（`resident.html`）直接浮在姓名旁、不換頁（Ctrl+點選開新分頁）。點開當下向 ernode 抓值，每項列最近 3 次。病歷號放在連結 `#` 之後，只在這台電腦內傳給外掛頁，不會送到任何網站；開清單的瀏覽器（Chrome 或 Edge）要裝本外掛並填好 OPSID；直接雙擊檔案會用 Windows 預設的瀏覽器開，那個瀏覽器也要裝。
 - **規則自動更新**：判讀規則在本 repo 的 `patterns/`，門診電腦 24 小時內自動拿到新版，**不用重新安裝外掛**；外掛程式本身改版才需要重跑下方腳本。
 
 ## 環境需求
 
 - 院內網路可連 ernode（`http://ernode.vghb12.<院區>.gov.tw:8000`）與 opdweb 報告頁。
-- Chrome 102 以上（Windows 10／11）。
+- Chrome 或 Edge 102 以上（Windows 10／11）。兩個瀏覽器的外掛與設定各自獨立，要用哪個就在哪個安裝。
 - 操作人員代號（OPSID）。
 - 可連 GitHub（下載外掛與每日規則）：`github.com`、`codeload.github.com`、`raw.githubusercontent.com`。若院內擋 GitHub，外掛仍可用內建規則，只是不會自動更新。
 
@@ -34,13 +34,13 @@ Windows「開始」→ 輸入 `powershell` → 開「Windows PowerShell」→ �
 1. 從 GitHub 下載本 repo `main` 分支最新程式（zip）。
 2. 解壓到**桌面\hospital-lab-viewer**（桌面被 OneDrive 重導也找得到）。資料夾已存在就**保留同一個資料夾、只清空內容再放新檔**；確認 `桌面\hospital-lab-viewer\manifest.json` 存在，否則報錯停止。
 3. 安全檢查：桌面同名資料夾若是別的東西、或是 git 開發目錄，**不刪、直接停止**。
-4. 把資料夾路徑複製到剪貼簿，用 Chrome 開 `chrome://extensions`，並印出下一步。
+4. 把資料夾路徑複製到剪貼簿，打開這台電腦有的 Chrome 與 Edge，並印出下一步。擴充功能頁要自己在網址列輸入（瀏覽器不允許程式代開）。
 
 <!-- install.ps1 開始：與 scripts/install.ps1 內容相同，改一邊要同步另一邊 -->
 ```powershell
 # 玉鳳台院內報告小幫手（hospital-lab-viewer）下載安裝/更新（Windows PowerShell 5.1 以上）：整段貼進 PowerShell 視窗後按 Enter。
-# 下載 GitHub main 分支最新程式 → 桌面\hospital-lab-viewer。更新時資料夾路徑不變、只換內容（路徑決定外掛 ID，換路徑設定會遺失）。
-# 不改登錄檔、不改 Chrome 設定；最後一步（載入/重新載入）需在 Chrome 手動按。
+# 下載 GitHub main 分支最新程式 → 桌面\hospital-lab-viewer。更新時資料夾路徑不變、只換內容（瀏覽器是從這個路徑載入外掛）。
+# 不改登錄檔、不改瀏覽器設定；最後一步（載入/重新載入）需在 Chrome 或 Edge 手動按。
 & {
   [Net.ServicePointManager]::SecurityProtocol = 'Tls12'
   $ErrorActionPreference = 'Stop'
@@ -109,14 +109,19 @@ Windows「開始」→ 輸入 `powershell` → 開「Windows PowerShell」→ �
     if (-not (Test-Path -LiteralPath (Join-Path $dest 'manifest.json'))) { Fail "$dest\manifest.json 不存在，安裝未完成。" '請重新執行；持續發生請回報維護者。'; return }
     $clip = ''
     try { Set-Clipboard -Value $dest; $clip = '（路徑已複製到剪貼簿）' } catch { }
-    $chrome = @("$env:ProgramFiles\Google\Chrome\Application\chrome.exe", "${env:ProgramFiles(x86)}\Google\Chrome\Application\chrome.exe", "$env:LOCALAPPDATA\Google\Chrome\Application\chrome.exe") | Where-Object { Test-Path -LiteralPath $_ } | Select-Object -First 1
-    $opened = $false
-    if ($chrome) { try { Start-Process -FilePath $chrome -ArgumentList 'chrome://extensions'; $opened = $true } catch { } }
+    # 瀏覽器不允許從命令列打開擴充功能頁，只能先開瀏覽器，再請使用者自己輸入網址
+    $names = @()
+    foreach ($b in @(@('Chrome', 'Google\Chrome\Application\chrome.exe'), @('Edge', 'Microsoft\Edge\Application\msedge.exe'))) {
+      $exe = @($env:ProgramFiles, ${env:ProgramFiles(x86)}, $env:LOCALAPPDATA) | Where-Object { $_ } | ForEach-Object { Join-Path $_ $b[1] } | Where-Object { Test-Path -LiteralPath $_ } | Select-Object -First 1
+      if ($exe) { try { Start-Process -FilePath $exe -ArgumentList 'about:blank'; $names += $b[0] } catch { } }
+    }
     Write-Host ''
-    if (-not $opened) { Write-Host '找不到 Chrome：請自行開 Chrome，網址列輸入 chrome://extensions。' -ForegroundColor Yellow }
+    if ($names.Count -eq 0) { Write-Host '找不到 Chrome 或 Edge：請自行打開瀏覽器。' -ForegroundColor Yellow }
     Write-Host "已下載 $marker v$ver 到 $dest $clip" -ForegroundColor Green
-    Write-Host '首次安裝：在 chrome://extensions 右上開「開發人員模式」→ 按「載入未封裝項目」→ 貼上路徑（Ctrl+V）→「選擇資料夾」；再按工具列拼圖圖示把小幫手釘選，並到「選項」選院區、填 OPSID。'
-    Write-Host '更新：在擴充功能頁找到小幫手，按「重新載入」（圓形箭頭）；設定會保留。'
+    if ($names.Count -gt 0) { Write-Host "已打開：$($names -join '、')。要用哪個瀏覽器，就在那個瀏覽器做下面的步驟；兩個都要用就各做一次，設定也各自填。" }
+    Write-Host '先在網址列輸入：Chrome 用 chrome://extensions，Edge 用 edge://extensions，按 Enter。' -ForegroundColor Cyan
+    Write-Host '首次安裝：打開「開發人員模式」（Chrome 在右上角，Edge 在左側）→ 按「載入未封裝項目」（Edge 叫「載入解壓縮」）→ 貼上路徑（Ctrl+V）→「選擇資料夾」；再按工具列拼圖圖示把小幫手釘選，並到「選項」選院區、填 OPSID。'
+    Write-Host '更新：在擴充功能頁找到小幫手，按「重新載入」；設定會保留。'
     Write-Host '從 1.4 或更早的版本更新：外掛 ID 會改變、設定會清空，重新載入後會多出一張 v1.5.0 卡片，舊的 1.4 卡片（已停用）請移除；再釘選新的小幫手，到「選項」選院區、填 OPSID 並儲存（只需一次）。' -ForegroundColor Yellow
   } finally {
     Remove-Item -LiteralPath $tmp -Recurse -Force -ErrorAction SilentlyContinue
@@ -132,21 +137,27 @@ Windows「開始」→ 輸入 `powershell` → 開「Windows PowerShell」→ �
 | 是 git 工作目錄（開發用） | 這台是開發機，桌面放的是 git clone；請改用 `git pull` 更新，或把該資料夾改名。 |
 | 沒有寫入權限 | 桌面被院內政策鎖定或防毒「受控資料夾存取」阻擋，請資訊室協助。 |
 | 無法寫入（IOException） | 有檔案總管視窗開著該資料夾；關掉後重跑。 |
-| 找不到 Chrome | 檔案已放好；自行開 Chrome，網址列輸入 `chrome://extensions`。 |
-| 「載入未封裝項目」反灰或不見 | 院內政策停用了開發人員模式，需資訊室協助。 |
+| 找不到 Chrome 或 Edge | 檔案已放好；自行打開瀏覽器，網址列輸入 `chrome://extensions` 或 `edge://extensions`。 |
+| 「載入未封裝項目」（Edge「載入解壓縮」）反灰或不見 | 院內政策停用了開發人員模式，需資訊室協助。 |
 
-### 載入外掛到 Chrome（開發人員模式）並釘選到工具列
+### 載入外掛到 Chrome 或 Edge（開發人員模式）並釘選到工具列
 
 腳本或手動解壓後，資料夾應在**桌面\hospital-lab-viewer**，裡面直接看得到 `manifest.json`。首次安裝照下列步驟（更新只需按「重新載入」，不用重做）：
 
-1. 開 Chrome，網址列輸入 `chrome://extensions` 按 Enter。
-2. 右上角把**開發人員模式**打開（開關變藍色）。
-3. 左上出現「**載入未封裝項目**」，按它。
-4. 在檔案視窗左側點**桌面**，選 **hospital-lab-viewer** 資料夾（要選到有 `manifest.json` 的那一層，不要再點進子資料夾），按「選擇資料夾」。
-5. 擴充功能頁出現「玉鳳台院內報告小幫手」卡片、開關為開，表示安裝完成。若卡片顯示紅色錯誤，多半是選錯層，回到步驟 3 重選。
-6. **釘選**：按 Chrome 網址列右側的**拼圖圖示**（擴充功能），找到小幫手，按右邊的**圖釘**（變藍色）。
+| 步驟 | Chrome | Edge |
+|---|---|---|
+| 1. 網址列輸入後按 Enter | `chrome://extensions` | `edge://extensions` |
+| 2. 打開**開發人員模式** | 右上角 | 左側選單下方（視窗較窄時先按左上角選單圖示） |
+| 3. 按載入按鈕 | 左上「**載入未封裝項目**」 | 「**載入解壓縮**」 |
+| 4. 選資料夾 | 左側點**桌面**，選 **hospital-lab-viewer**，按「選擇資料夾」 | 同左 |
+| 5. 確認 | 出現「玉鳳台院內報告小幫手」卡片、開關為開 | 同左 |
+| 6. **釘選** | 網址列右側**拼圖圖示** → 小幫手右邊的**圖釘** | 網址列右側**拼圖圖示** → 讓小幫手顯示在工具列 |
 
-注意：資料夾**不要搬移、改名**。1.4.0 以前外掛 ID 由路徑決定，搬動後 Chrome 會當成新外掛，設定會不見。1.5.0 起 `manifest.json` 帶固定公鑰（`key`），外掛 ID 固定為 `jkdelklhhongdfpbpihaaakgiloijpgk`（住民清單的連結靠它）；**由 1.4.0 以前更新到 1.5.0 時 ID 會改一次，請重新到「選項」選院區、填 OPSID**，快取也會重抓。
+- 第 4 步要選到有 `manifest.json` 的那一層，不要再點進子資料夾。卡片顯示紅色錯誤，多半是選錯層，回到第 3 步重選。
+- 兩個瀏覽器都要用時，選**同一個資料夾**，步驟和「首次設定」各做一次。
+- 瀏覽器啟動時若提醒「開發人員模式的擴充功能」，關掉提醒即可，不要選停用或移除。
+
+注意：資料夾**不要搬移、改名**。1.4.0 以前外掛 ID 由路徑決定，搬動後瀏覽器會當成新外掛，設定會不見。1.5.0 起 `manifest.json` 帶固定公鑰（`key`），外掛 ID 固定為 `jkdelklhhongdfpbpihaaakgiloijpgk`（住民清單的連結靠它）；**由 1.4.0 以前更新到 1.5.0 時 ID 會改一次，請重新到「選項」選院區、填 OPSID**，快取也會重抓。
 
 ### 首次設定
 在小幫手圖示按右鍵 →「選項」：
@@ -162,18 +173,18 @@ Windows「開始」→ 輸入 `powershell` → 開「Windows PowerShell」→ �
 ### 手動安裝
 1. 在可連外的電腦開 <https://github.com/Yuchunchen/hospital-lab-viewer> → 綠色「Code」→「Download ZIP」。
 2. 解壓後會得到 `hospital-lab-viewer-main` 資料夾；把**裡面的檔案**放到 `桌面\hospital-lab-viewer`（確認該資料夾裡直接看得到 `manifest.json`）。
-3. 照上面「載入外掛到 Chrome」與「首次設定」。
+3. 照上面「載入外掛到 Chrome 或 Edge」與「首次設定」。
 
 ### 更新
 - **規則／參考值**：不用做任何事，24 小時內自動更新。想立刻更新：開 popup，點右上角規則狀態圖示強制重抓。
-- **外掛程式**：再貼一次上面那段腳本 → `chrome://extensions` 在小幫手卡片按「重新載入」（圓形箭頭）。設定會保留；只有**從 1.4 或更早的版本更新到 1.5.0** 時要多做一次：
-  1. 按「重新載入」後會多出一張 1.5.0 的新卡片，舊的 1.4 卡片變成停用；按舊卡片的「移除」（沒移除的話，重開 Chrome 後也會消失）。
+- **外掛程式**：再貼一次上面那段腳本 → 到 `chrome://extensions` 或 `edge://extensions`，在小幫手卡片按「重新載入」（兩個瀏覽器都裝了就各按一次）。設定會保留；只有**從 1.4 或更早的版本更新到 1.5.0** 時要多做一次：
+  1. 按「重新載入」後會多出一張 1.5.0 的新卡片，舊的 1.4 卡片變成停用；按舊卡片的「移除」（沒移除的話，重開瀏覽器後也會消失）。
   2. 重新釘選新的小幫手。
   3. 到「選項」選院區、填 OPSID 並儲存。
 - **手動**：下載新 zip，把原資料夾**清空後放入新檔**（資料夾本身保留、路徑不變）→ 按「重新載入」。
 
 ### 回報問題
-院區／電腦、外掛版號（`chrome://extensions` 卡片上）、病歷號以外的操作步驟、截圖、F12 Console 錯誤訊息。**不要把病歷號、姓名、報告內容貼到 GitHub issue**，請私下提供。
+院區／電腦、用 Chrome 或 Edge、外掛版號（擴充功能頁的卡片上）、病歷號以外的操作步驟、截圖、F12 Console 錯誤訊息。**不要把病歷號、姓名、報告內容貼到 GitHub issue**，請私下提供。
 
 ## 開發者
 
