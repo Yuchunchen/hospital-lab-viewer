@@ -1,8 +1,9 @@
 {
   "manifest_version": 3,
   "name": "玉鳳台院內報告小幫手",
-  "version": "1.4.0",
+  "version": "1.5.0",
   "description": "Fetch and cache lab and imaging reports by chart number",
+  "key": "MIIBIjANBgkqhkiG9w0BAQEFAAOCAQ8AMIIBCgKCAQEAwGIm+YeKRqEeNH193oDR9ewV9WVSkzueRZ0LUk5dr2G8r7ME+oJPwit+ZwH9l1YxTRJdUDJFavn1Er3q/iKlGsOxAEHd9Bli1uh/mEt+UMw57MobJoo98uQviNmfa3eTvDR57G23zqLYe3jJ70l2fWUhjUy3iTQuEY8CC9Pa2xjMGlAvEVOVZXHdEhIYUbY/2tEvp9QFwXGjoFoV6n4nS3GG33RFCaGhxAtli04s0ud958E1Pp2FSFjUzcxNbTkmpGE/FOzYCRhcc6JbjZ8O9Mmjfb409UhVofe5PK8tko4zNlah+3VAFgIm2tjSfHl33ROD2VovD5yzNZKVVmJWdQIDAQAB",
   "permissions": ["storage", "scripting", "tabs"],
   "host_permissions": [
     "http://*/*",
@@ -30,6 +31,10 @@
     {
       "resources": ["report-viewer.html", "dashboard.html", "cxr.html"],
       "matches": ["<all_urls>"]
+    },
+    {
+      "resources": ["resident.html", "icon16.png"],
+      "matches": ["file:///*"]
     }
   ]
 }

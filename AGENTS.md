@@ -36,7 +36,8 @@ and `hospital-lab-patterns/docs/sop-cowork-guide.md` (SOP-CW2).
 - **options.html / options.js** — Extension options page for configuring API server URL, OPSID, and other settings.
 - **report-viewer.html / report-viewer.js** — Standalone page that loads the generated report HTML from `chrome.storage.local` into an iframe for viewing/printing.
 - **ckd_staging.svg / ckd_staging.png** — Visual reference diagram for CKD staging logic (GFR → CKD stage → KDIGO risk → Taiwan CKD → Early CKD class).
-- **manifest.json** — Chrome extension manifest (MV3).
+- **resident.html / resident.js** — 住民關注清單（玉里後院區每日產生、放在院內網路資料夾的 HTML，以 file:// 開啟）點姓名開啟的個人檢驗報告。參數在 `#` 之後（`c` 病歷號、遮罩姓名、病房床號、原因等，格式見 resident.js 檔頭）；用 `loadData` 抓值、TEST_MAP pattern 取值、`resolveRef` 標色，ernode 姓名遮罩後與清單遮罩姓名不同時先警示。只在 manifest 第二組 `web_accessible_resources`（`matches: file:///*`）開放。
+- **manifest.json** — Chrome extension manifest (MV3). 1.5.0 起帶 `key`（公鑰）固定外掛 ID `jkdelklhhongdfpbpihaaakgiloijpgk`，住民清單連結依賴此 ID；私鑰不在 repo，不要更換或移除 `key`。
 
 ### Key design decisions
 

@@ -16,6 +16,7 @@
 - **參考值依院區、性別、年齡與時間**：玉里與臺東試劑不同，參考值分開維護；改版前後的報告用當時的參考值判讀。
 - **📊 DM 腎病個案管理**：貼一串病歷號批次篩檢 UACR／血糖／HbA1c／Cr、EKG／ABI／PVR／眼底、DM 衛教，判斷四種收案資格，可匯出 CSV、批次列印。
 - **🩻 健檢報告**：CXR／骨密（BMD）／冠脈鈣化（CAC）／低劑量肺 CT（LDCT）報告批次整理成中文白話摘要，標出異常。
+- **🏠 住民關注清單個人報告（玉里後院區，1.5.0）**：每日清單首頁（院內網路資料夾上的 HTML）點住民姓名，直接開本外掛的個人檢驗報告頁（`resident.html`），點開當下向 ernode 抓值，近 6 次採檢列成趨勢表。病歷號放在連結 `#` 之後，只在這台電腦內傳給外掛頁，不會送到任何網站；開清單的瀏覽器（Chrome 或 Edge）要裝本外掛並填好 OPSID。
 - **規則自動更新**：判讀規則來自 [hospital-lab-patterns](https://github.com/Yuchunchen/hospital-lab-patterns)，門診電腦 24 小時內自動拿到新版，**不用重新安裝外掛**；外掛程式本身改版才需要重跑下方腳本。
 
 ## 環境需求
@@ -145,7 +146,7 @@ Windows「開始」→ 輸入 `powershell` → 開「Windows PowerShell」→ �
 5. 擴充功能頁出現「玉鳳台院內報告小幫手」卡片、開關為開，表示安裝完成。若卡片顯示紅色錯誤，多半是選錯層，回到步驟 3 重選。
 6. **釘選**：按 Chrome 網址列右側的**拼圖圖示**（擴充功能），找到小幫手，按右邊的**圖釘**（變藍色）。
 
-注意：資料夾**不要搬移、改名**。路徑決定外掛 ID，搬動後 Chrome 會當成新外掛，設定會不見。
+注意：資料夾**不要搬移、改名**。1.4.0 以前外掛 ID 由路徑決定，搬動後 Chrome 會當成新外掛，設定會不見。1.5.0 起 `manifest.json` 帶固定公鑰（`key`），外掛 ID 固定為 `jkdelklhhongdfpbpihaaakgiloijpgk`（住民清單的連結靠它）；**由 1.4.0 以前更新到 1.5.0 時 ID 會改一次，請重新到「選項」填 API 網址、OPSID 與本機院區**，快取也會重抓。
 
 ### 首次設定
 在小幫手圖示按右鍵 →「選項」：
@@ -195,6 +196,7 @@ hospital-lab-viewer/
 ├── patterns-computed.js      自動產生：eGFR、CKD 分期、肝炎等計算值
 ├── dashboard.html/js         DM 腎病個案管理（批次篩檢）
 ├── cxr.html / cxr.js         健檢影像報告批次翻譯
+├── resident.html / .js       住民關注清單點姓名開啟的個人檢驗報告（只對 file:// 頁開放）
 ├── llm-translate.js          翻譯後端（mock／Gemini／Claude／OpenAI）
 ├── options.html / options.js 設定頁
 ├── scripts/install.ps1       一鍵下載腳本（與本 README 內嵌版相同）

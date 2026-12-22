@@ -12,6 +12,28 @@
 - 影響：main 目前沒有畫面顯示 CRP，1.5.0 的住民個人報告頁才會用到。台東參考值未查證，只顯示數值、不標高低。
 - 相依：patterns 2026-12-09 release。reporter 已停用（YC 2026-12-23），本次不同步。
 
+## 2026-12-09 — sync patterns：新增 CRP（C 反應蛋白），住民關注清單個人報告頁 CRP 列可取值
+
+- 作者：claude（Claude Code，vhyl；與 YC 共同）
+- 範圍：sync-script（重跑 sync-patterns.js）
+- 變更：新增
+- 檔案：mapping.js、normalizers.js、patterns-computed.js（auto-generated；後兩檔只有 synced_at 時間戳）
+- 原因：resident.html 的固定列 CRP 原本顯示「尚未支援」。patterns 同日新增 `CRP`（catalog＋viewer manifest 只取值的項目，不給 page/col，門診 A4 報告版面不變）：label `CRP:`／`CRP(YL):`，排除 `hs-CRP:` 與腦脊髓液乳酸單（HIS 設定該單也印 `CRP:`），單位 mg/dL；玉里參考值 0–0.5（HIS `OPDUSR.EXMLIMT`），台東未查證、不設參考值（只顯示數值、不標高低）。
+- 測試：合成資料端到端（假 ernode 127.0.0.1、虛構病歷號、本機 file:// 清單首頁，Chrome 158 無頭），resident 頁 CRP 列：玉里 `CRP: 0.82` 標紅、`CRP(YL): <0.10` 不標色、`Lactic Acid(CSF)(YL)` 單的 `CRP: 2.5` 被排除（該欄顯示「無結果」）、`hs-CRP: 3.2` 不取值也不成為一欄、沒有 CRP 的病人顯示「無結果」；本機院區設台東時 0.82 不標色。分三種 patterns 來源各跑一次：擋 GitHub（用內建 mapping.js）與預先寫入快取的 patterns 新版 `dist/patterns.json`（模擬推送後的遠端版）結果相同；直接抓 GitHub main 現況仍是「尚未支援」。其他列（含分組列，3 頁共 42 列）三種來源完全相同。**未在院內真機與真 ernode 驗證；真實報告的 CRP label 未核對。**
+- 影響：pattern-loader 會先用 GitHub main 的 `dist/patterns.json`（24 小時快取）蓋掉內建版，所以 **patterns 推送到 main 之前，連得上 GitHub 的電腦 CRP 列仍顯示「尚未支援」**；推送後，已有快取的電腦最多 24 小時後才更新。連不上 GitHub 的電腦 reload extension 後用內建版即有 CRP。
+- 相依：hospital-lab-patterns 本機 commit（新增 CRP）須推送到 main 才會全面生效。
+
+## 2026-12-09 — 1.5.0：住民關注清單點姓名開個人檢驗報告（resident.html）；manifest 固定外掛 ID
+
+- 作者：claude（Claude Code，vhyl；與 YC 共同）
+- 範圍：manifest、新頁面 resident
+- 變更：新增、修改
+- 檔案：resident.html、resident.js（新增）；manifest.json（version 1.5.0、`key`、第二組 `web_accessible_resources`）；README.md、AGENTS.md
+- 原因：玉里後院區「住民關注清單」首頁（院內網路資料夾上的 HTML）要能點姓名開個人檢驗報告（玉里需求單 v04 第 4 項）。YC 2026-12-09 決定連結直接帶病歷號、不加密。已實測 file:// 頁（本機與 UNC 路徑）可用一般連結開啟外掛的 web_accessible 頁，需要固定 ID，因此 manifest 加公鑰；私鑰存在開發機 repo 外，不進 repo。resident 頁只對 `file:///*` 開放，一般網站開不了。
+- 測試：假 ernode（127.0.0.1，3 位合成病人，虛構病歷號，非真實資料）＋合成清單首頁，以 `file://127.0.0.1/C$/…` 模擬網路資料夾，Chrome 158 與 Edge 158（有頭與無頭）點連結開新分頁：外掛 ID 為 `jkdelklhhongdfpbpihaaakgiloijpgk`；未設 OPSID 顯示提示；設定後取值與 `parseOrdersPage` 一致（Cr／eGFR／BUN／Na／K／WBC／Hb／PLT／GOT／GPT），WBC、PLT 單位換算正確，尿液 Creatinine 被 orderNameFilter 排除，vhyl 參考值紅藍標色正確；遮罩姓名不符時先警示；連結無病歷號時顯示錯誤；同一病人第二次開用快取。**未在院內真機與真 ernode 驗證；未實測由 1.4.0「重新載入」升級（ID 變更）的行為。**
+- 影響：既有 popup／報告／Dashboard／健檢功能未改。外掛 ID 改變一次，各台要重填選項。
+- 相依：CRP 目前不在 TEST_MAP，resident 頁 CRP 列顯示「尚未支援」；需先在 hospital-lab-patterns 新增 CRP 規則並 sync，CRP 列才會有值（缺測顯示「無結果」）。
+
 ## 2026-12-02 — sync patterns：玉里 refHistory 起日依 HIS 設定校正（17 筆 → 2025-05-23；GOT 第三版 → 2026-01-19）
 
 - 作者：claude（Claude Code，vhyl；依 `TASK_BRIEF_vhyl_refhistory_his_validfrom`）
