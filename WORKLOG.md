@@ -1,5 +1,16 @@
 # WORKLOG
 
+## 2026-12-23 — 安裝說明校正
+
+- 作者：claude（Claude Code，vhyl；與 YC 共同）
+- 範圍：docs、build
+- 變更：修改
+- 檔案：README.md、scripts/install.ps1
+- 原因：YC 要求檢查安裝說明是否正確。
+- 內容：補上 1.4 更新到 1.5.0 時會多出新卡片、舊卡片要移除並重新釘選；手動更新改為先清空再放新檔（避免殘留已刪除的頁面）；住民清單改寫為用 Chrome 開（Edge 未驗證）。
+- 測試：README 內嵌腳本在 Windows PowerShell 5.1 實跑，全新安裝、1.4 更新、同名資料夾、git 資料夾四種情況都正確；Chrome 實測 1.4 換檔後按「重新載入」，新卡片啟用、舊卡片停用、設定為空。
+- 影響：只有說明文字，外掛功能不變。
+
 ## 2026-12-23 — 1.5.0 併入 main 發布
 
 - 作者：claude（Claude Code，vhyl；YC 同意併入並推送）
