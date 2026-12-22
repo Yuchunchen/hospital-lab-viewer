@@ -1,5 +1,16 @@
 # WORKLOG
 
+## 2026-12-23 — 1.5.0 併入 main 發布
+
+- 作者：claude（Claude Code，vhyl；YC 同意併入並推送）
+- 範圍：build、docs
+- 變更：修改
+- 檔案：scripts/install.ps1、README.md；`feat/merge-patterns` 全部內容
+- 原因：YC 已在玉里真機試過外掛與住民報告頁；住民關注清單要各台有 1.5.0 才點得開。
+- 內容：以快轉方式併入 `main`。安裝腳本與 README 補上：從 1.4 更新時設定會清空，要重新選院區、填 OPSID 一次。
+- 測試：validate 全過、參考值測試 33/33；併入後確認 GitHub 下載檔與 `dist/patterns.json` 新網址可取得。
+- 影響：重跑安裝腳本的電腦會拿到 1.5.0。規則內容與舊 repo 相同，這次不需另外發布到舊 repo；仍用 1.4 的電腦照常抓舊網址。
+
 ## 2026-12-23 — 住民報告頁改用報告單的排法，並可直接浮在清單上
 
 - 作者：claude（Claude Code，vhyl；與 YC 共同）

@@ -117,6 +117,7 @@ Windows「開始」→ 輸入 `powershell` → 開「Windows PowerShell」→ �
     Write-Host "已下載 $marker v$ver 到 $dest $clip" -ForegroundColor Green
     Write-Host '首次安裝：在 chrome://extensions 右上開「開發人員模式」→ 按「載入未封裝項目」→ 貼上路徑（Ctrl+V）→「選擇資料夾」；再按工具列拼圖圖示把小幫手釘選，並到「選項」選院區、填 OPSID。'
     Write-Host '更新：在擴充功能頁找到小幫手，按「重新載入」（圓形箭頭）；設定會保留。'
+    Write-Host '從 1.4 或更早的版本更新：外掛 ID 會改變、設定會清空，重新載入後請到「選項」選院區、填 OPSID 並儲存（只需一次）。' -ForegroundColor Yellow
   } finally {
     Remove-Item -LiteralPath $tmp -Recurse -Force -ErrorAction SilentlyContinue
   }
@@ -165,7 +166,7 @@ Windows「開始」→ 輸入 `powershell` → 開「Windows PowerShell」→ �
 
 ### 更新
 - **規則／參考值**：不用做任何事，24 小時內自動更新。想立刻更新：開 popup，點右上角規則狀態圖示強制重抓。
-- **外掛程式**：再貼一次上面那段腳本 → `chrome://extensions` 在小幫手卡片按「重新載入」（圓形箭頭）。設定會保留。
+- **外掛程式**：再貼一次上面那段腳本 → `chrome://extensions` 在小幫手卡片按「重新載入」（圓形箭頭）。設定會保留；只有從 1.4 或更早的版本更新到 1.5.0 時，外掛 ID 會改變，要到「選項」重新選院區、填 OPSID 一次。
 - **手動**：下載新 zip，**覆蓋同一個資料夾**（路徑不變）→ 按「重新載入」。
 
 ### 回報問題
