@@ -30,9 +30,9 @@ var RS_ROWS = [
   { group: '腎功能', items: [{ id: 'CREAT', label: '肌酸酐 Cr' }, { id: 'eGFR', label: 'eGFR' }, { id: 'BUN', label: '尿素氮 BUN' }] },
   { group: '發炎指標', items: [{ id: 'CRP', label: 'C 反應蛋白 CRP', fixed: true }] },
   { group: '電解質', items: [{ id: 'Na', label: '鈉 Na' }, { id: 'K', label: '鉀 K' }] },
+  { group: '肝功能', items: [{ id: 'GOT', label: 'AST（GOT）' }, { id: 'GPT', label: 'ALT（GPT）' }] },
   { group: '血球', items: [{ id: 'WBC', label: '白血球 WBC' }, { id: 'RBC', label: '紅血球 RBC' }, { id: 'Hb', label: '血紅素 Hb' }, { id: 'Platelet', label: '血小板 PLT' }] },
   { group: '白血球分類 (DC)', items: [{ id: 'Neut', label: '嗜中性球 Neut' }, { id: 'Lymph', label: '淋巴球 Lymph' }, { id: 'Mono', label: '單核球 Mono' }, { id: 'Eos', label: '嗜酸性球 Eos' }, { id: 'Baso', label: '嗜鹼性球 Baso' }] },
-  { group: '肝功能', items: [{ id: 'GOT', label: 'AST（GOT）' }, { id: 'GPT', label: 'ALT（GPT）' }] },
 ];
 // 報告單有、本頁不列的分區（YC 2026-12-23）
 var RS_SKIP_SECTIONS = ['腎臟病分期', '甲狀腺'];
